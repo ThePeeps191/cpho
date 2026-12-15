@@ -1,0 +1,61 @@
+// Past papers. `exam` links go to copies without solutions where possible.
+const U = 'https://research-groups.usask.ca/physics-high-school-outreach/';
+const B = 'https://phas-outreach.sites.olt.ubc.ca/files/';
+const A = 'https://aapt.org/physicsteam/upload/', W = 'https://www.aapt.org/';
+const cap = [
+  [2026, null, null, 'full', 'Apr 8, 2026'],
+  [2025, U + 'documents/2025-cap-exam.pdf', B + '2025/06/2025_CAP_Exam_with-Solutions-May-7-2025.pdf', 'full', 'Apr 9, 2025'],
+  [2024, U + 'documents/2024-cap-exam.pdf.pdf', B + '2025/02/2024_CAP_Exam_with-solutions.pdf', 'full', 'Apr 10, 2024'],
+  [2023, U + 'documents/2023-cap-exam.pdf.pdf', null, 'mc', 'Apr 5, 2023'],
+  [2022, U + 'documents/2022_cap_exam_english.pdf', null, 'mc', 'Apr 6, 2022'],
+  [2019, U + '2019_cap_exam-english.pdf', null, 'base', 'Apr 9, 2019'],
+  [2018, U + 'documents/CAP-English-2018.pdf', null, 'open'],
+  [2017, U + 'documents/CAPHighSchoolPrizeExam2017English.pdf', null, 'open'],
+  [2016, U + 'documents/cap_2016_final_En.pdf', null, 'open'],
+  [2015, U + 'documents/CAP-en-2015.pdf', null, 'open'],
+  [2014, U + 'documents/CAP-exam-2014.pdf', null, 'open'],
+  [2013, U + 'documents/CAP-final-2013.pdf', null, 'open'],
+  [2012, U + 'documents/CAP-final-2012.pdf', null, 'open'],
+  [2011, U + 'documents/CAPexam2011.pdf', null, 'open'],
+  [2010, U + 'documents/CAPExam2010.pdf', null, 'open'],
+  [2009, U + 'documents/cap_2009_fd_en.pdf', null, 'open'],
+  [2008, U + 'documents/cap_exam08_english.pdf', null, 'open'],
+  [2007, U + 'documents/cap_exam07_english.pdf', null, 'open'],
+  [2006, U + 'documents/cap_exam06_english.pdf', null, 'open'],
+  [2005, U + 'documents/cap_exam05_english.pdf', null, 'open'],
+  [2004, U + 'documents/cap_exam04_english.pdf', null, 'open'],
+].map(([y, exam, sol, role, date]) => ({ id: 'cap' + y, kind: 'cap', name: 'CAP ' + y, year: y, exam, sol, role, date }));
+const fma = [
+  ['2026', A + '2026_FMA_exam.pdf', A + '2026_FMA_solutions_v2.pdf'],
+  ['2025', A + '2025_FMA-exam.pdf', A + '2025_FMA_solutions.pdf'],
+  ['2024', A + '2024_F-ma_Exam.pdf', A + 'F-ma-2024-Solutions_v2.pdf'],
+  ['2023', A + '2023_F-ma_Exam.pdf', A + 'F-ma-2023-Solutions.pdf'],
+  ['2022A', A + '2022_Fma_Exam_A-2.pdf', A + '2022_Fma_Exam_A_Solutions.pdf'],
+  ['2022B', A + '2022_Fma_Exam_B.pdf', A + '2022_Fma_Exam_B_Solutions.pdf'],
+  ['2021', W + 'Common2022/upload/2021_Fma_exam.pdf', W + 'Common2022/upload/2021-Fma_Solutions_v3.pdf'],
+  ['2020A', W + 'Common/upload/2020-Fma-Exam-A.pdf', W + 'Common/upload/2020-Fma-Exam-A_solutions.pdf'],
+  ['2020B', W + 'Common/upload/2020-Fma-Exam-B.pdf', W + 'Common/upload/2020-Fma-Exam-B_solutions.pdf'],
+  ['2019A', W + 'physicsteam/2020/upload/2019_Fma_A.pdf', W + 'physicsteam/2020/upload/2019_Fma_A_solution.pdf'],
+  ['2019B', W + 'physicsteam/2020/upload/2019_Fma_B.pdf', W + 'physicsteam/2020/upload/2019_Fma_B_solution_rev.pdf'],
+  ['2018A', W + 'physicsteam/2019/upload/Fma-2018-A.pdf', W + 'physicsteam/2019/upload/Fma-2018-A-Solutions.pdf'],
+  ['2018B', W + 'physicsteam/2019/upload/Fma-2018-B.pdf', W + 'physicsteam/2019/upload/Fma-2018-B-Solutions.pdf'],
+  ['2017', W + 'physicsteam/2018/upload/2017-Fma-exam.pdf', W + 'physicsteam/2018/upload/Fma-Answers.pdf'],
+  ['2016', W + 'physicsteam/2016/upload/exam1-2016-3-1-2.pdf', W + 'physicsteam/2016/upload/exam1-2016-3-1-solutions.pdf'],
+  ['2015', W + 'physicsteam/2015/upload/exam1-2015-1-8.pdf', W + 'physicsteam/2016/upload/exam1-2015-1-8-answer-typo-corrected.pdf'],
+  ['2014', W + 'physicsteam/2015/upload/exam1-2014-2-2.pdf', W + 'physicsteam/2015/upload/exam1-2014-2-2-solutions.pdf'],
+  ['2013', W + 'physicsteam/2014/upload/exam1-2013-1-6-unlocked.pdf', W + 'physicsteam/2014/upload/exam1-2013-solutions.pdf'],
+  ['2012', W + 'physicsteam/2013/upload/exam1-2012-unlocked.pdf', W + 'physicsteam/2013/upload/exam1-2012-unlocked-solutions.pdf'],
+  ['2011', W + 'physicsteam/2012/upload/WebAssign-exam1-2011-1-4.pdf', W + 'physicsteam/2012/upload/exam1-2011-1-3-answers_1.pdf'],
+  ['2010', W + 'physicsteam/2010/upload/2010_Fma.pdf', W + 'physicsteam/2010/upload/2010_FmaSolutions.pdf'],
+  ['2009', W + 'physicsteam/2010/upload/2009_F-ma.pdf', W + 'physicsteam/2010/upload/2009_F-maSolutions.pdf'],
+  ['2008', W + 'Programs/contests/upload/olympiad_2008_fnet_ma.pdf', W + 'Programs/contests/upload/olympiad_2008_fnet_ma_soln.pdf'],
+  ['2007', W + 'Programs/contests/upload/olympiad_2007_fnet_ma.pdf', W + 'Programs/contests/upload/olympiad_2007_fnet_ma_soln.pdf'],
+].map(([y, exam, sol]) => ({ id: 'fma' + y, kind: 'fma', name: 'F=ma ' + y, year: parseInt(y), exam, sol, role: y === '2024' ? 'check' : 'open' }));
+const usapho = [
+  [2026, A + '2026-USAPhO-AAPT.pdf', A + '2026-USAPhO-AAPT_Sol.pdf'], [2025, A + 'USAPhO_Exam_25.pdf', A + '2025-USAPhO-Exam_solutions.pdf'],
+  [2024, A + 'USAPhO-2024.pdf', A + 'USAPhO-2024-Solutions.pdf'], [2023, A + 'USAPhO-2023.pdf', A + 'USAPhO-2023-Solutions.pdf'], [2022, A + 'USAPhO-2022.pdf', A + 'USAPhO-2022-Solutions.pdf'],
+  [2021, W + 'Common2022/upload/2021-USAPhO.pdf', W + 'Common2022/upload/2021-USAPhO_Solutions_v3.pdf'], [2020, W + 'Common/upload/2020_USAPhO.pdf', W + 'Common/upload/2020_USAPhO_solutions.pdf'],
+  [2019, W + 'physicsteam/2020/upload/2019_USAPhO.pdf', W + 'Common/upload/USAPhO-2019-Solutions_rev-4012021.pdf'], [2018, W + 'physicsteam/2019/upload/USAPhO-2018.pdf', W + 'physicsteam/2019/upload/USAPhO-2018-Solutions.pdf'],
+  [2017, W + 'physicsteam/2018/upload/2017-USAPhO-exam-2.pdf', W + 'physicsteam/2019/upload/USAPhO-2017-Solutions.pdf'], [2016, W + 'physicsteam/2016/upload/E3-2-3.pdf', W + 'physicsteam/2019/upload/USAPhO-2016-Solutions.pdf'],
+].map(([y, exam, sol]) => ({ name: 'USAPhO ' + y, exam, sol }));
+module.exports = { cap, fma, usapho, index: 'https://outreach.phas.ubc.ca/exams-and-competitions/cap-high-school-prize-exam/cap-english/previous-exams-and-solutions/', usask: U + 'competitions.php', capPage: 'https://cap.ca/programs/recognitions/high-school-students/cegep-prize-exam/cap-hs-prize-exam/', coord: 'https://cap.ca/programs/recognitions/high-school-students/cegep-prize-exam/cap-hs-prize-exam/hs-exam-coordinators/' };
