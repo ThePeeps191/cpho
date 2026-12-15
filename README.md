@@ -13,7 +13,7 @@ A study site for the Canadian Association of Physicists (CAP) High School Prize 
 
 In the repository on GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main`, `/ (root)` → Save**. The site appears at `https://<username>.github.io/cpho/` after a minute or two.
 
-There is nothing to compile. The HTML in this repository is the finished site. Progress is saved in your browser, so use **Guide → Export progress** to back it up or move it to another device.
+There is nothing to compile. The HTML in this repository is the finished site. Progress is saved in your browser. To continue on another computer, open **Guide → Use it on more than one computer** and connect your GitHub account. That keeps a copy in a secret gist only you can change.
 
 ## Change something
 

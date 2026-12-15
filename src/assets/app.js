@@ -1,12 +1,12 @@
 'use strict';
-/* Progress lives in this browser (localStorage). Export and import it from the guide page. */
+/* Progress lives in this browser (localStorage). sync.js can also keep a copy in the person's own GitHub account. */
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const base = document.body.dataset.base || '', params = new URLSearchParams(location.search);
 const KEY = 'cpho.v1', DAY = 864e5, EXAM0 = '2027-04-07';
 const fresh = () => ({ sess: {}, p: {}, m: [], papers: {}, long: {}, set: { exam: EXAM0 }, timer: null });
 let S = fresh(), canSave = true;
 try { S = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { canSave = false; }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { if (canSave) alert('This browser is blocking saved data, so your progress will be lost when you close the page. Turn off private browsing for this site.'); canSave = false; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (window.cphoSaved) window.cphoSaved(); } catch (e) { if (canSave) alert('This browser is blocking saved data, so your progress will be lost when you close the page. Turn off private browsing for this site.'); canSave = false; } }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 /* ---------- dates ---------- */
@@ -90,7 +90,15 @@ $('#clock').addEventListener('click', e => {
 setInterval(tick, 500); tick();
 $('#theme').addEventListener('click', () => { const d = document.documentElement, t = d.dataset.theme === 'dark' ? 'light' : 'dark'; d.dataset.theme = t; S.set.theme = t; save(); themeName(); });
 const themeName = () => { $('#theme').textContent = document.documentElement.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode'; }; themeName();
-addEventListener('storage', e => { if (e.key === KEY && e.newValue) { S = Object.assign(fresh(), JSON.parse(e.newValue)); tick(); } });
+// Copy new data into the existing objects, so a page that is holding one of them keeps working.
+function patch(t, x) {
+  if (t === x) return t;
+  if (Array.isArray(t)) { t.splice(0, t.length, ...x); return t; }
+  for (const k of Object.keys(t)) if (!(k in x)) delete t[k];
+  for (const k of Object.keys(x)) { const a = t[k], b = x[k]; if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) patch(a, b); else t[k] = b; }
+  return t;
+}
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) { patch(S, Object.assign(fresh(), JSON.parse(e.newValue))); tick(); } });
 
 /* ---------- pages ---------- */
 const P = {};
@@ -129,7 +137,8 @@ P.today = () => {
       <div class="side"><section><h2>This week, any day and any order: ${dn} of ${n}</h2><ul class="pick">${w.sessions.map(x => `<li><input type="checkbox" aria-label="${esc(x.title)}" data-sess="${x.id}" ${isDone(x.id) ? 'checked' : ''}><a href="#next" data-pick="${x.id}" class="${isDone(x.id) ? 'did' : ''}">${esc(x.title)}</a><span class="muted">${isDone(x.id) ? say(S.sess[x.id].done) : mins(x.min)}</span></li>`).join('')}</ul></section>
       <section><h2>Dates</h2><dl class="dates">${[['2027-02-17', 'CCC'], ['2027-04-06', 'Euclid'], [exam(), `CAP${exam() === EXAM0 ? ' (estimate)' : ''}`]].filter(x => x[0] >= d).map(x => `<div><dt>${x[1]}<br><span class="muted">${say(x[0], { weekday: 'short', month: 'short', day: 'numeric' })}</span></dt><dd>${days(gap(d, x[0]))}</dd></div>`).join('') || '<div><dt>Nothing left</dt><dd></dd></div>'}</dl><p class="muted" style="margin-top:.5rem">${exam() === EXAM0 ? 'No 2027 date was posted as of December 2026. ' : ''}<a href="guide.html#settings">${exam() === EXAM0 ? 'Set the real date' : 'Change the date'}</a> and the plan will move with it.</p></section>
       <section><h2>Checkpoints</h2><dl class="dates">${chk}</dl></section>
-      ${due ? `<section><h2>Mistakes</h2><p>${due} due for another try. <a href="mistakes.html">Open the list</a></p></section>` : ''}</div></div>`;
+      <section id="nosync" hidden><h2>Other computers</h2><p>Your progress is only on this computer. <a href="guide.html#sync-setup">Set up sync</a></p></section>${due ? `<section><h2>Mistakes</h2><p>${due} due for another try. <a href="mistakes.html">Open the list</a></p></section>` : ''}</div></div>`;
+    $('#nosync').hidden = !!localStorage.getItem('cpho.sync');
     tape($('.tape'), ws);
     main.onclick = e => {
       const t = e.target;
@@ -292,7 +301,7 @@ P.mistakes = () => {
     el.innerHTML = `<h1>Mistakes</h1><p>Every miss lands here and comes back after 7 days, then after 21. Solve it twice from a blank page and it's cleared.</p>
     ${cnt.length ? `<p><b>Why you miss:</b> ${cnt.map(x => `${x[0].toLowerCase()} (${x[1]})`).join(', ')}.</p>` : ''}
     <div class="row" role="group" aria-label="Filter">${[['due', `Due now (${due.length})`], ['all', `All open (${act.length})`], ['gone', `Cleared (${gone.length})`]].map(([k, t]) => `<button class="btn small ${show === k ? 'main' : ''}" data-show="${k}" aria-pressed="${show === k}">${t}</button>`).join('')}</div>
-    <div class="sheet" style="margin-top:1rem">${list.length ? list.map(m => { const l = m.ref ? refLink(m.ref) : { t: 'Your note' }; return `<div class="mist" data-id="${m.id}"><div><b>${l.h ? `<a href="${l.h}">${esc(l.t)}</a>` : esc(l.t)}</b>${l.topic && !/^\w\d-/.test(m.ref) ? `<br><span class="muted">Lesson: <a href="lessons/${l.topic}.html">${esc(L[l.topic].title)}</a></span>` : ''}</div><span class="muted">${m.gone ? 'cleared' : m.due <= today() ? 'due now' : 'back ' + say(m.due)}${m.n > 1 ? `, missed ${m.n} times` : ''}</span><div class="row"><select data-why aria-label="Reason"><option value="">Why did you miss it?</option>${WHY.map(w => `<option ${m.why === w ? 'selected' : ''}>${w}</option>`).join('')}</select>${m.gone ? '' : '<button class="btn small ok" data-ok>Solved it this time</button><button class="btn small no" data-no>Missed it again</button>'}<button class="btn small" data-del>Delete</button></div><div class="row"><textarea data-note rows="1" aria-label="Note" placeholder="What would have made you see it?">${esc(m.note || '')}</textarea></div></div>`; }).join('') : `<p>${show === 'due' ? 'Nothing is due. Misses from lessons, drills and papers show up here by themselves.' : show === 'all' ? 'No open mistakes.' : 'Nothing cleared yet.'}</p>`}</div>
+    <div class="sheet" style="margin-top:1rem">${list.length ? list.map(m => { const l = m.ref ? refLink(m.ref) : { t: 'Your note' }; return `<div class="mist" data-id="${esc(m.id)}"><div><b>${l.h ? `<a href="${l.h}">${esc(l.t)}</a>` : esc(l.t)}</b>${l.topic && !/^\w\d-/.test(m.ref) ? `<br><span class="muted">Lesson: <a href="lessons/${l.topic}.html">${esc(L[l.topic].title)}</a></span>` : ''}</div><span class="muted">${m.gone ? 'cleared' : m.due <= today() ? 'due now' : 'back ' + say(m.due)}${m.n > 1 ? `, missed ${m.n} times` : ''}</span><div class="row"><select data-why aria-label="Reason"><option value="">Why did you miss it?</option>${WHY.map(w => `<option ${m.why === w ? 'selected' : ''}>${w}</option>`).join('')}</select>${m.gone ? '' : '<button class="btn small ok" data-ok>Solved it this time</button><button class="btn small no" data-no>Missed it again</button>'}<button class="btn small" data-del>Delete</button></div><div class="row"><textarea data-note rows="1" aria-label="Note" placeholder="What would have made you see it?">${esc(m.note || '')}</textarea></div></div>`; }).join('') : `<p>${show === 'due' ? 'Nothing is due. Misses from lessons, drills and papers show up here by themselves.' : show === 'all' ? 'No open mistakes.' : 'Nothing cleared yet.'}</p>`}</div>
     <form class="sheet" style="margin-top:1.5rem"><h2>Add your own</h2><p class="muted">For problems from books, class or other contests.</p><div class="row"><input name="t" required aria-label="Problem" placeholder="For example: Morin 5.12, tension at the top" style="flex:1 1 18rem"><button class="btn">Add it</button></div></form>`;
     $('form', el).onsubmit = e => { e.preventDefault(); S.m.unshift({ id: newId(), ref: null, note: e.target.t.value, why: '', n: 1, stage: 0, d: today(), due: plus(today(), 7), gone: false }); save(); show = 'all'; draw(); };
   };
@@ -313,7 +322,7 @@ P.guide = () => {
   d.onchange = () => { if (!d.value) return; S.set.exam = d.value; save(); const n = Math.round(gap(EXAM0, d.value) / 7); $('#examsay').textContent = `Saved. ${n > 0 ? `The plan now has ${n} spare ${n === 1 ? 'week' : 'weeks'} in February.` : n < 0 ? `The plan is ${-n} ${n === -1 ? 'week' : 'weeks'} shorter, with the least important weeks removed.` : 'The plan fits this date as it is.'}`; };
   $('#export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `cpho-progress-${today()}.json`; a.click(); };
   $('#import').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || !x.sess || !x.p) throw 0; if (!confirm('Replace the progress in this browser with the file?')) return; S = Object.assign(fresh(), x); save(); alert('Progress loaded.'); location.reload(); } catch (err) { alert('That file isn\'t a progress file from this site.'); } };
-  $('#reset').onclick = () => { if (confirm('Delete all progress in this browser? Export it first if you might want it back.')) { S = fresh(); save(); location.reload(); } };
+  $('#reset').onclick = () => { if (confirm(localStorage.getItem('cpho.sync') ? 'Delete all progress on every synced computer? To clear only this one, use "Disconnect and erase this computer" instead.' : 'Delete all progress in this browser? Export it first if you might want it back.')) { S = fresh(); save(); location.reload(); } };
 };
 
 (P[document.body.dataset.page] || (() => {}))();

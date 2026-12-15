@@ -43,11 +43,27 @@ Students who do well, miss camp and aren't graduating may be invited to an onlin
 
 The lessons follow what CAP has asked. Across 12 past papers, mechanics made up about 30% of the multiple choice, electricity and magnetism 21%, waves and optics 15%, heat and gases 10%, modern physics 8%, fluids 7%, and rotation 3%. Rotation counts for more in the long problems. Mechanics gets few new lessons because it's mostly Physics 20, but it shows up in the warm-ups of most weeks.
 
+<h2 id="sync-setup">Use it on more than one computer</h2>
+
+Your progress is normally saved only in this browser. To continue on another computer, connect both of them to your GitHub account. The site then keeps your progress in one secret gist (a small file) that only you can change.
+
+1. [Make a token on GitHub](https://github.com/settings/personal-access-tokens/new?name=CPhO%20sync&description=Lets%20the%20CPhO%20study%20site%20save%20progress%20in%20a%20gist&expires_in=240&gists=write). The form is already filled in. It should give access to **Gists** and nothing else. Scroll down, generate it and copy it.
+2. Paste it here and connect.
+3. On each other computer, open this page and do the same, with the same token or a new one.
+
+<div id="syncbox" class="sheet ui"></div>
+
+- **Let your browser save the token** like a password and it can fill it in for you next time.
+- **Keep the token private.** Don't put it in a chat or in this repository. If it leaks, delete it on GitHub and make another. It can only reach your gists.
+- **Other visitors can't touch your progress.** Everyone who opens this site has their own, in their own browser. A secret gist isn't listed anywhere, but anyone who has its exact link could read it.
+- **On a shared or school computer,** use "Disconnect and erase this computer" when you're done.
+- **Offline is fine.** Work is saved on the computer and merged the next time it's online. The timer and the light or dark setting stay separate on each computer.
+
 <h2 id="settings">Settings and backup</h2>
 
 <p class="ui"><label class="f" style="max-width:16rem">Exam date<input type="date" id="examdate"></label></p>
 <p class="ui muted" id="examsay">April 7, 2027 is an estimate, based on the last four exams all falling on a Wednesday between April 5 and 10. If the real date is later, the plan adds spare weeks in February. If it's earlier, it removes the least important weeks.</p>
 
-Your progress is saved only in this browser. It isn't sent anywhere, and it won't follow you to another device by itself. Export a copy now and then, and import it on the other device.
+You can also save your progress as a file, as a backup or to move it by hand. The file never contains your sync token.
 
 <p class="row ui"><button class="btn" id="export">Export progress</button> <label class="btn">Import progress<input type="file" id="import" accept="application/json,.json" class="sr"></label> <button class="btn no" id="reset">Delete all progress</button></p>

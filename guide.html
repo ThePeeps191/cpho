@@ -7,14 +7,14 @@
 <meta name="description" content="Study plan, lessons and problems for the CAP High School Prize Exam and the Canadian Physics Olympiad camp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ccircle cx='6' cy='16' r='3' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='16' r='3' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='16' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
 <script>try{var s=JSON.parse(localStorage.getItem('cpho.v1')||'{}'),t=s.set&&s.set.theme;document.documentElement.dataset.theme=t||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<link rel="stylesheet" href="assets/katex.css?v=1ea1c059">
-<link rel="stylesheet" href="assets/site.css?v=1ea1c059">
+<link rel="stylesheet" href="assets/katex.css?v=f7bf79ca">
+<link rel="stylesheet" href="assets/site.css?v=f7bf79ca">
 </head>
 <body data-page="guide" data-base="" data-id="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="index.html">CPhO training log</a>
 <nav aria-label="Main"><a href="index.html">Today</a><a href="plan.html">Plan</a><a href="lessons.html">Lessons</a><a href="drill.html">Drill</a><a href="long.html">Long problems</a><a href="papers.html">Past papers</a><a href="mistakes.html">Mistakes</a><a href="formulas.html">Formulas</a><a href="guide.html" aria-current="page">Guide</a></nav>
-<div class="clock" id="clock" role="timer"><span>0:00</span><button data-pause>Pause</button><button data-stop aria-label="Stop the timer">Stop</button></div><button id="theme" type="button">Dark mode</button></div></header>
+<div class="clock" id="clock" role="timer"><span>0:00</span><button data-pause>Pause</button><button data-stop aria-label="Stop the timer">Stop</button></div><a id="sync" href="guide.html#sync-setup" hidden>Synced</a><button id="theme" type="button">Dark mode</button></div></header>
 <main id="main"><div class="wrap"><article class="read" style="max-width:48rem"><h1>Guide</h1>
 <h2>How you get to camp</h2>
 <ol>
@@ -73,13 +73,29 @@
 </ul>
 <h2>The time plan</h2>
 <p>The lessons follow what CAP has asked. Across 12 past papers, mechanics made up about 30% of the multiple choice, electricity and magnetism 21%, waves and optics 15%, heat and gases 10%, modern physics 8%, fluids 7%, and rotation 3%. Rotation counts for more in the long problems. Mechanics gets few new lessons because it’s mostly Physics 20, but it shows up in the warm-ups of most weeks.</p>
+<h2 id="sync-setup">Use it on more than one computer</h2>
+<p>Your progress is normally saved only in this browser. To continue on another computer, connect both of them to your GitHub account. The site then keeps your progress in one secret gist (a small file) that only you can change.</p>
+<ol>
+<li><a href="https://github.com/settings/personal-access-tokens/new?name=CPhO%20sync&amp;description=Lets%20the%20CPhO%20study%20site%20save%20progress%20in%20a%20gist&amp;expires_in=240&amp;gists=write">Make a token on GitHub</a>. The form is already filled in. It should give access to <strong>Gists</strong> and nothing else. Scroll down, generate it and copy it.</li>
+<li>Paste it here and connect.</li>
+<li>On each other computer, open this page and do the same, with the same token or a new one.</li>
+</ol>
+<div id="syncbox" class="sheet ui"></div>
+<ul>
+<li><strong>Let your browser save the token</strong> like a password and it can fill it in for you next time.</li>
+<li><strong>Keep the token private.</strong> Don’t put it in a chat or in this repository. If it leaks, delete it on GitHub and make another. It can only reach your gists.</li>
+<li><strong>Other visitors can’t touch your progress.</strong> Everyone who opens this site has their own, in their own browser. A secret gist isn’t listed anywhere, but anyone who has its exact link could read it.</li>
+<li><strong>On a shared or school computer,</strong> use “Disconnect and erase this computer” when you’re done.</li>
+<li><strong>Offline is fine.</strong> Work is saved on the computer and merged the next time it’s online. The timer and the light or dark setting stay separate on each computer.</li>
+</ul>
 <h2 id="settings">Settings and backup</h2>
 <p class="ui"><label class="f" style="max-width:16rem">Exam date<input type="date" id="examdate"></label></p>
 <p class="ui muted" id="examsay">April 7, 2027 is an estimate, based on the last four exams all falling on a Wednesday between April 5 and 10. If the real date is later, the plan adds spare weeks in February. If it's earlier, it removes the least important weeks.</p>
-<p>Your progress is saved only in this browser. It isn’t sent anywhere, and it won’t follow you to another device by itself. Export a copy now and then, and import it on the other device.</p>
+<p>You can also save your progress as a file, as a backup or to move it by hand. The file never contains your sync token.</p>
 <p class="row ui"><button class="btn" id="export">Export progress</button> <label class="btn">Import progress<input type="file" id="import" accept="application/json,.json" class="sr"></label> <button class="btn no" id="reset">Delete all progress</button></p></article></div></main>
 <footer><div class="wrap">Original lessons and problems. Past papers belong to their publishers and are linked, not copied. Not affiliated with CAP, UBC or AAPT.</div></footer>
-<script src="assets/data.js?v=1ea1c059"></script>
-<script src="assets/app.js?v=1ea1c059"></script>
+<script src="assets/data.js?v=f7bf79ca"></script>
+<script src="assets/app.js?v=f7bf79ca"></script>
+<script src="assets/sync.js?v=f7bf79ca"></script>
 </body>
 </html>

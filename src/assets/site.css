@@ -46,6 +46,8 @@ p{margin:0 0 .8em}
 .top nav a:hover{color:var(--ink)}
 .top nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--accent)}
 .top button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:.4rem;white-space:nowrap}
+#sync{color:var(--muted);text-decoration:none;font-size:.98rem;white-space:nowrap}#sync:hover{text-decoration:underline}
+.news{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 2rem);background:var(--bg);border:1px solid var(--ink);border-radius:6px;padding:.7rem 1rem;box-shadow:0 2px 14px rgb(0 0 0/.18)}
 #theme{border:1px solid var(--line);border-radius:4px;padding:.3rem .7rem}#theme:hover{background:var(--soft)}
 .clock{display:none;align-items:center;gap:.35rem;background:var(--accent);color:var(--on-accent);font-weight:700;padding:.15rem .2rem .15rem .7rem;border-radius:3px;white-space:nowrap}
 .clock.on{display:flex}.clock.over{background:var(--wrong)}

@@ -21,11 +21,12 @@ function shell({ title, at, kind, body, depth = 0, id = '', scripts = '' }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="${b}index.html">CPhO training log</a>
 <nav aria-label="Main">${NAV.map(([f, t]) => `<a href="${b}${f}.html"${f === at ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-<div class="clock" id="clock" role="timer"><span>0:00</span><button data-pause>Pause</button><button data-stop aria-label="Stop the timer">Stop</button></div><button id="theme" type="button">Dark mode</button></div></header>
+<div class="clock" id="clock" role="timer"><span>0:00</span><button data-pause>Pause</button><button data-stop aria-label="Stop the timer">Stop</button></div><a id="sync" href="${b}guide.html#sync-setup" hidden>Synced</a><button id="theme" type="button">Dark mode</button></div></header>
 <main id="main"><div class="wrap">${body}</div></main>
 <footer><div class="wrap">Original lessons and problems. Past papers belong to their publishers and are linked, not copied. Not affiliated with CAP, UBC or AAPT.</div></footer>
 <script src="${b}assets/data.js"></script>${scripts.replace(/\{b\}/g, b)}
 <script src="${b}assets/app.js"></script>
+<script src="${b}assets/sync.js"></script>
 </body>
 </html>
 `;
