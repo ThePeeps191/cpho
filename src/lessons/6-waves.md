@@ -55,6 +55,12 @@ A car drives at $u$ toward a wall, sounding a horn at $f$. The wall receives $f\
 Changing the amplitude never changes the speed or frequency of an ordinary wave.
 :::
 
+### Also worth knowing
+
+- **Adding two equal waves** with phase difference $\phi$ gives amplitude $2A\cos(\phi/2)$, with the same frequency, wavelength and speed. A quarter cycle apart gives $\sqrt2A$.
+- **Light is an electromagnetic wave:** $\vec E$ and $\vec B$ are at right angles to each other and to the direction of travel, they peak together, and $E=cB$. From longest wavelength to shortest: radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.
+- Sound needs a medium and light doesn't. Solids carry both longitudinal and transverse waves. Inside a fluid, only longitudinal ones travel.
+
 ?mc d1 B
 The tension in a guitar string is made four times as large. Its fundamental frequency
 a) is unchanged
@@ -138,12 +144,33 @@ check: 3e8*6.6/656.3 ~ 3.02e6
 check: 3e8*0.11/656.3 ~ 5.03e4
 ?end
 
+?mc d2 B
+Two waves with the same amplitude $A$, wavelength and direction are a quarter of a cycle out of step. Together they make a wave of amplitude
+a) $2A$
+b) $\sqrt2A$
+c) $A$
+d) 0
+sol:
+$2A\cos45^\circ=\sqrt2A$. The wavelength, frequency and speed are unchanged.
+check: 2*cos(radians(45)) ~ 1.414
+?end
+
+?mc d1 C
+Which statement about a light wave in vacuum is correct?
+a) The electric and magnetic fields are parallel.
+b) The magnetic field peaks where the electric field is zero.
+c) The two fields are at right angles and peak together.
+d) Only the electric field moves.
+sol:
+They are in step, at right angles to each other and to the direction of travel, with $E=cB$.
+?end
+
 === w2
 title: Mirrors, refraction and lenses
 goal: Trace rays quickly, chain lenses together, and use Snell's law for anything that bends.
 read: 13
 ---
-Geometric optics is about 6% of the multiple choice, and 4 of the 36 long problems on the mapped papers are built on it.
+Geometric optics is about 7% of the multiple choice, and 4 of the 36 long problems on the mapped papers are built on it.
 
 ### Plane mirrors
 
@@ -193,6 +220,15 @@ The final image is virtual, 6.7 cm in front of lens 2, inverted, and 2.67 times 
 :::trap
 Covering half of a lens does **not** remove half of the image. Every point of the object sends light through every part of the lens, so the whole image stays and gets dimmer.
 :::
+
+### Also worth knowing
+
+- **Dispersion:** glass and water have a slightly higher index for violet than for red. A prism or raindrop bends violet most and red least. A thin prism of angle $A$ turns light by about $(n-1)A$.
+- **The Sun isn't a point.** It's 0.0093 rad wide, so a lens makes an image of it with diameter $0.0093f$. To find how hot the spot gets, balance the power through the lens against $\sigma T^4$.
+- **Inside a circular mirror** a ray meets the wall at the same angle every time, so each bounce moves it around by the same arc. A ray aimed at the centre comes straight back.
+- **Moving mirrors:** if you and a mirror approach each other, your image comes toward you at twice the closing speed.
+- **Rotating mirror and light travel time:** light takes $2L/c$ for a round trip. The mirror turns in that time, which is how Foucault measured the speed of light in a lab.
+- **Magnifier:** an object just inside $f$ looks about $\dfrac{25\text{ cm}}f$ times larger than at a normal reading distance.
 
 ?mc d1 A
 A person 1.80 m tall wants to see their whole body in a flat wall mirror. The shortest mirror that works is
@@ -280,6 +316,38 @@ $$s=\frac{t\sin(\theta_1-\theta_2)}{\cos\theta_2}=\frac{4.0\sin24.7^\circ}{\cos3
 check: 4*sin(radians(60)-asin(sin(radians(60))/1.5))/cos(asin(sin(radians(60))/1.5)) ~ 2.05
 ?end
 
+?mc d1 D
+White light passes through a glass prism. Compared with red light, violet light is
+a) bent less, because it has more energy
+b) bent the same
+c) bent less, because glass has a lower index for violet
+d) bent more, because glass has a higher index for violet
+sol:
+The index of glass rises slightly toward shorter wavelengths.
+?end
+
+?mc d2 B
+A lens of focal length 2.0 m forms an image of the Sun, which is 0.0093 rad wide in the sky. The image's diameter is about
+a) 0.9 mm
+b) 1.9 cm
+c) 9.3 cm
+d) 0
+sol:
+$0.0093(2.0)=0.019$ m. The image of the Sun is never a perfect point, which limits how hot a burning glass can make something.
+check: 0.0093*2*100 ~ 1.86
+?end
+
+?mc d2 C
+You walk toward a mirror at 1.5 m/s while a friend carries the mirror toward you at 1.0 m/s. Relative to you, your image approaches at
+a) 2.5 m/s
+b) 3.0 m/s
+c) 5.0 m/s
+d) 3.5 m/s
+sol:
+The distance to the mirror shrinks at 2.5 m/s, and the image is always twice that distance away.
+check: 2*2.5 ~ 5
+?end
+
 === w3
 title: Interference, diffraction and polarisation
 goal: Count path differences and phase flips correctly for slits, films and polarisers.
@@ -336,6 +404,10 @@ In some crystals the two polarisations travel at different speeds, $n_1$ and $n_
 :::trap
 Use the wavelength in **vacuum** together with the index $n$, or the wavelength in the film alone. Never divide by $n$ twice.
 :::
+
+### Also worth knowing
+
+- Put the whole double-slit set-up in water and the fringes move closer together, because the wavelength becomes $\lambda/n$.
 
 ?mc d1 D
 In a double-slit experiment the slit separation is halved and the wavelength is doubled. The fringe spacing becomes

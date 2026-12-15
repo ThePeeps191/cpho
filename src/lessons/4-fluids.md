@@ -46,6 +46,10 @@ Compare this with the block floating in water alone, $f=\rho/\rho_2$. Pouring oi
 Buoyancy comes from the pressure difference between bottom and top. An object pressed flat on the bottom with no fluid underneath feels no upward force at all. That's the suction you notice with a bath plug.
 :::
 
+### Also worth knowing
+
+- Water is slightly compressible, so in the deep ocean the density grows with depth and the pressure rises a little faster than $\rho gh$ with the surface density.
+
 ?mc d2 A
 A block of ice with a steel bolt frozen inside floats in a glass of water. When the ice melts, the water level
 a) falls
@@ -179,6 +183,10 @@ Since $4\gamma/r$ is only a few pascals against $10^5$, the result is very nearl
 Anything in free fall has $g_{\text{eff}}=0$, so there is no hydrostatic pressure and no buoyancy. Surface tension still works, which is why falling drops and water on the space station form spheres.
 :::
 
+### Also worth knowing
+
+- A stream from a tap gets narrower as it falls, because it speeds up and $Av$ stays constant. The pressure in a free stream is atmospheric everywhere.
+
 ?mc d1 D
 Water flows through a pipe whose radius narrows to half. In the narrow part the water's speed is
 a) half as large
@@ -261,3 +269,14 @@ $E=\gamma\,\Delta A=8.1\times10^{-6}$ J. The mass is $1000\cdot\tfrac43\pi r^3\r
 check: 0.072*4*pi*(1e-5-1e-6)*1e6 ~ 8.14
 check: 0.072*4*pi*9e-6/(1000*4/3*pi*1e-12*1000*4186) ~ 4.64e-4
 ?end
+
+?mc d1 B
+A smooth stream of water from a tap gets narrower as it falls because
+a) air pressure squeezes the lower part harder
+b) it speeds up, and the same volume must pass each level every second
+c) surface tension increases with speed
+d) water gets denser as it falls
+sol:
+$Av$ is constant. After falling $h$, $v^2=v_0^2+2gh$.
+?end
+

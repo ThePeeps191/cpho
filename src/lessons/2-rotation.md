@@ -192,6 +192,10 @@ A body turning about a fixed axis has only $\tfrac12I\omega^2$, with $I$ about t
 Don't count the energy twice. Use $\tfrac12I_{\text{axis}}\omega^2$, or $\tfrac12Mv_{cm}^2+\tfrac12I_{cm}\omega^2$, but never mix them.
 :::
 
+### Also worth knowing
+
+- **Work done by a torque** is $W=\tau\,\Delta\theta$ with the angle in radians, so a brake that exerts a steady torque stops a wheel after $\Delta\theta=\dfrac{I\omega^2}{2\tau}$.
+
 ?mc d1 C
 The moment of inertia of a uniform rod about one end is how many times its value about the centre?
 a) 2
@@ -280,6 +284,17 @@ check: 3*(9.81-9.81/6) ~ 24.5
 check: 2*(9.81+9.81/6) ~ 22.9
 ?end
 
+?mc d1 D
+A motor supplies 500 W to a flywheel with moment of inertia 2.0 kg·m². Starting from rest, it reaches 100 rad/s after
+a) 0.40 s
+b) 2.0 s
+c) 10 s
+d) 20 s
+sol:
+$\tfrac12I\omega^2=10$ kJ, and $10\,000/500=20$ s.
+check: 0.5*2*1e4/500 ~ 20
+?end
+
 === r3
 title: Rolling
 goal: Handle rolling down slopes, skidding that turns into rolling, and the direction of friction.
@@ -326,6 +341,10 @@ A bowling ball is released at 7.0 m/s with $\mu_k=0.10$. Its final speed is $\tf
 ### A pulled spool
 
 Take torques about the **contact point**, where friction and the normal force have no lever arm. If the line of the pull passes above the contact point, the spool rolls toward the pull. If the line passes exactly through the contact point, the spool can't roll at all. Pull more steeply than that and it rolls away from you.
+
+### Also worth knowing
+
+- **Rolling resistance:** real wheels and surfaces deform, which gives a small force $F=CN$ against the motion. A coasting bike on level ground slows at about $Cg$, with $C\approx0.005$ for a bicycle tire.
 
 ?mc d1 B
 What fraction of a rolling solid sphere's kinetic energy is rotational?
@@ -461,6 +480,10 @@ With nothing to push on, total angular momentum stays fixed. If a motorcyclist i
 Two discs brought together until they spin at the same rate conserve angular momentum but lose energy. It's the rotational version of a sticking collision.
 :::
 
+### Also worth knowing
+
+- **A puck on a string, two ways.** If the string is pulled in through a hole at the centre, the force points at the hole: angular momentum is conserved and the puck speeds up. If the string winds around a fixed post, the string is always at right angles to the velocity: the **speed** stays the same and the angular momentum changes.
+
 ?mc d1 C
 A skater pulls in her arms and reduces her moment of inertia to one third. Friction is negligible. Her kinetic energy
 a) stays the same
@@ -550,3 +573,24 @@ Rotation about the hinge: $Jx=\tfrac13ML^2\omega$. Centre of mass: $J+J_h=M\omeg
 Setting $J_h=0$: $x=\dfrac{\tfrac13ML^2\omega}{\tfrac12ML\omega}=\tfrac23L$. Hit above this point and the hinge pushes one way; hit below it and it pushes the other way, which is what stings your hands.
 check: (1/3)/(1/2) ~ 0.6667
 ?end
+
+?mc d2 A
+A puck slides on ice, tied by a string to a fixed vertical post. The string winds around the post, so the puck gets closer. Its speed
+a) stays the same
+b) increases, because angular momentum is conserved
+c) decreases
+d) doubles each time the string halves
+sol:
+The string is always at right angles to the velocity, so it does no work. Angular momentum about the post is **not** conserved, because the string pulls on the edge of the post, not toward its centre.
+?end
+
+?mc d2 C
+A puck circles on ice on a string that passes through a small hole at the centre. The string is slowly pulled until the radius is halved. The puck's speed
+a) stays the same
+b) halves
+c) doubles
+d) becomes four times as large
+sol:
+The force points at the hole, so $mvr$ is constant. The hand pulling the string does the work.
+?end
+

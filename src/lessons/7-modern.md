@@ -146,6 +146,17 @@ So $2E\mu+2\mu^2=16\mu^2$, $E=7\mu$, and $K=6\mu=5.6$ GeV. Only $2\mu$ goes into
 check: 6*0.938 ~ 5.63
 ?end
 
+?mc d1 A
+In the lab, a beam of unstable particles lives twice as long on average as the same particles at rest. Their speed is about
+a) $0.87c$
+b) $0.50c$
+c) $0.71c$
+d) $0.97c$
+sol:
+$\gamma=2$, so $v=c\sqrt{1-\tfrac14}=0.87c$.
+check: sqrt(0.75) ~ 0.866
+?end
+
 === q2
 title: Photons, atoms and nuclei
 goal: Count photons, balance energies in eV, and use decay and scattering formulas without hesitation.
@@ -208,6 +219,10 @@ Both $I$ and $g_\odot$ fall as $1/r^2$, so a sail that balances here balances **
 :::trap
 Use $p=\sqrt{2mK}$ only while $K\ll mc^2$. For electrons that fails above roughly 50 keV, and for photons it never works.
 :::
+
+### Also worth knowing
+
+- An LED gives out at most one photon per electron, so at most $I/e$ photons per second.
 
 ?mc d1 B
 Light above the threshold frequency shines on a metal. The intensity is doubled at the same frequency. The emitted electrons
@@ -296,3 +311,15 @@ In an hour you expect $5.1(60)=306$ counts, with uncertainty $\sqrt{306}=17.5$, 
 check: 5730*log(3)/log(2) ~ 9082
 check: 100/sqrt(306) ~ 5.72
 ?end
+
+?mc d1 C
+An LED carries 20 mA. The greatest number of photons it could emit each second is about
+a) $2\times10^{16}$
+b) $3\times10^{15}$
+c) $1\times10^{17}$
+d) $6\times10^{18}$
+sol:
+At most one per electron: $\dfrac{0.020}{1.6\times10^{-19}}=1.25\times10^{17}$.
+check: 0.02/1.6e-19/1e17 ~ 1.25
+?end
+

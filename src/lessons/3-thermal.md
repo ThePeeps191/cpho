@@ -45,6 +45,11 @@ Each molecule has about four neighbours, and each bond is shared by two molecule
 Steam at 100 °C burns far worse than water at 100 °C. Condensing releases $L_v$, which is over five times the heat needed to warm the same water from 0 to 100 °C.
 :::
 
+### Also worth knowing
+
+- A thermometer only ever shows **its own** temperature. It also takes some heat from what it measures, which matters for small samples.
+- Heat two identical balls, one standing on a table and one hanging from a thread. The standing ball's centre rises as it expands and the hanging one's falls, so the standing one needs very slightly more heat.
+
 ?mc d1 B
 A steel plate has a circular hole. The plate is heated evenly. The hole
 a) shrinks, because the metal expands into it
@@ -137,6 +142,16 @@ check: 200*400/0.5 ~ 160000
 check: 200*200/20 ~ 2000
 ?end
 
+?mc d1 B
+A thin glass thermometer at 20 °C is put into a teaspoon of water at 60 °C. Once it settles, it reads
+a) exactly 60 °C
+b) a little below 60 °C, which is the real temperature of the water by then
+c) a little below 60 °C, which is an error, since the water is still at 60 °C
+d) 40 °C
+sol:
+The thermometer takes heat from the water until they match. It correctly shows the new shared temperature. With a large pot the difference would be too small to notice.
+?end
+
 === t2
 title: Gases and kinetic theory
 goal: Move between PV = nRT and the motion of molecules, including connected containers and leaks.
@@ -185,6 +200,10 @@ There's no need for density, temperature or height.
 :::trap
 If you heat a room with a gap under the door, the **energy of the air in the room doesn't change**. $U=\tfrac52PV$, and both $P$ and $V$ are fixed. The air gets warmer, but some of it leaves.
 :::
+
+### Also worth knowing
+
+- Put a glass of warm air upside down in a dish of water. As the air cools its pressure falls, and the **atmosphere** pushes water up inside.
 
 ?mc d1 A
 Helium (4 g/mol) and oxygen (32 g/mol) are at the same temperature. The ratio of their rms speeds, helium to oxygen, is
@@ -271,6 +290,16 @@ $$T=\frac{Mv_{\text{rms}}^2}{3R}=\frac{0.028(397)^2}{3(8.31)}=177\text{ K}$$
 
 The sunlit Moon reaches nearly 400 K, so nitrogen leaks away. Titan has a similar escape speed but sits near 94 K, and it has a thick nitrogen atmosphere.
 check: 0.028*(2380/6)**2/(3*8.31) ~ 177
+?end
+
+?mc d1 D
+A hot, empty glass is placed upside down in a shallow dish of water. As it cools, water rises inside because
+a) the glass sucks the water up
+b) the trapped air gets denser and pulls on the water
+c) the water expands
+d) the pressure inside falls and the outside air pushes water in
+sol:
+Cooling at nearly constant volume lowers the pressure. Nothing pulls; the atmosphere pushes.
 ?end
 
 === t3
@@ -434,6 +463,17 @@ check: 1e6*1.5e-3-2e8*(0.0025**2-0.001**2) ~ 450
 check: 200/750 ~ 0.267
 ?end
 
+?mc d1 A
+One mole of a monatomic gas is heated by 10 K at constant pressure. The heat needed is about
+a) 208 J
+b) 125 J
+c) 83 J
+d) 291 J
+sol:
+$\tfrac52R(10)=208$ J. Of this, $\tfrac32R(10)=125$ J becomes internal energy and 83 J becomes work.
+check: 2.5*8.31*10 ~ 208
+?end
+
 === t4
 title: Heat transfer and radiation
 goal: Treat conduction like a circuit, find equilibrium temperatures from radiation balance, and reason about cooling.
@@ -476,6 +516,11 @@ In equal times the **difference** shrinks by equal factors. Work with $T-T_s$, n
 :::trap
 No arrangement of lenses or mirrors can heat something above the temperature of the source. If it could, heat would flow from cold to hot without work, and you'd have broken the second law.
 :::
+
+### Also worth knowing
+
+- **Convection** carries heat with a moving fluid. In empty space only radiation works, so it's the only way the Earth loses heat.
+- **Flicker:** a filament's temperature can't follow 60 Hz current, because its cooling time is too long, so an old bulb glows steadily. An LED has no such delay. It follows the current instantly and, on full-wave rectified 60 Hz AC, blinks 120 times a second.
 
 ?mc d1 C
 In a cold room, a metal handle feels colder than a wooden one at the same temperature. This is because metal
@@ -563,3 +608,14 @@ $$t=\frac{\rho Lx^2}{2k\Delta T}=\frac{916(3.34\times10^5)(0.090)}{2(2.2)(20)}=3
 The first 15 cm takes only a quarter of that time.
 check: 916*3.34e5*0.09/(2*2.2*20)/86400 ~ 3.62
 ?end
+
+?mc d2 C
+A filament bulb and a simple LED lamp are both run from full-wave rectified 60 Hz AC. A fast camera shows that
+a) both glow steadily
+b) both go dark 120 times a second
+c) the filament glows almost steadily and the LED goes dark 120 times a second
+d) the LED glows steadily and the filament goes dark 60 times a second
+sol:
+The filament takes far longer than 1/120 s to cool. The LED only emits while current flows, and the current drops to zero twice in each cycle.
+?end
+

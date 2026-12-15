@@ -1,14 +1,14 @@
 {
- "2025":{"mc":"q2 t4 e2 w2 s1 w2 e2 f1 s1 m1 w1 f1 e1 m1 e3 w2 m3 e5 s1 q2 w1 w1 e1 m2 e5","long":["r2","e5","w3"]},
+ "2025":{"mc":"q2 t4 e2 w2 s1 w2 e2 f1 s1 m1 w1 f1 e1 w2 e3 w2 m3 e5 s1 q2 w1 w1 e1 m2 e5","long":["r2","e5","w3"]},
  "2024":{"mc":"m5 f2 m2 r3 m3 r1 m1 m3 m4 m2 e1 e2 e4 e2 e4 e5 e1 e4 e3 e3 t3 t1 w2 w2 w2","long":["r3","w3","e3"]},
  "2023":{"mc":"m2 m3 m1 m3 m3 m4 m1 e1 e4 e1 e1 e4 e4 e1 e2 e2 t3 t2 t3 t3 s1 w2 q2 w3 w3","long":["m2","q2","w2"]},
  "2022":{"mc":"m3 m3 m3 m3 m5 e5 w1 e2 m2 m3 f1 m2 w2 w2 q2 e2 f1 w3 q1 m1 m4 m2 q1 t4 m2","long":["m5","w2","m3"]},
- "2019":{"mc":"s1 m2 m5 m3 m2 m2 f2 m1 e1 e1 e4 e4 e1 e1 e5 t2 t2 t3 t3 f2 t4 q1 q2 w1 q2","long":["m1","w2","q1"]},
+ "2019":{"mc":"s1 m2 m5 m3 m2 m2 f2 m2 e1 e1 e4 e4 e1 e1 e5 t2 t2 t3 t3 f2 t1 q1 s2 w1 q2","long":["m1","w2","q1"]},
  "2018":{"mc":"r4 m1 m5 e4 e2 m4 s1 t1 e1 s1 t3 m3 m1 q2 m2 m2 m1 s1 q1 e2 m5 e4 m2 w1 w3","long":["t1","m4","e1"]},
- "2017":{"mc":"e1 q1 e1 s1 m3 r1 m5 m5 q2 w2 t4 t1 q2 r2 m2 e5 t4 s1 f1 m3 r4 q1 t2 e4 r2","long":["w2","m4","f2"]},
- "2016":{"mc":"m4 m5 m3 m3 f1 e3 e2 e1 w1 w1 q1 q2 w3 m5 m3 m3 w2 e2 e1 e5 t3 t1 w2 m5 w2","long":["t1","r4","r3"]},
- "2015":{"mc":"m2 e2 m2 q2 t1 s1 q2 s1 m2 t2 m5 w2 m1 m1 t2 m3 w2 w1 f2 q1 e4 w1 w3 m4 q1","long":["m1","m2","f1"]},
- "2014":{"mc":"e2 t2 m5 m3 m3 m3 e1 e2 w1 m5 w1 e4 q2 f1 m1 s1 s1 e2 m5 w3 m3 w2 e2 m2 s1","long":["t1","t1","t4"]},
- "2013":{"mc":"m3 e1 e5 m2 m3 m2 m2 m3 m2 r1 e1 w2 t4 q2 w1 f1 t3 m2 m1 w3 r4 m2 m5 w2 w1","long":["e3","m3","q2"]},
- "2012":{"mc":"m5 f1 m5 q2 e2 t2 t4 m3 w1 f1 w1 f1 s1 w1 m1 r1 s1 f1 t4 w1 w1 f2 f1 f1 f2","long":["e4","m3","t1"]}
+ "2017":{"mc":"e1 q1 e1 w1 m3 r1 m5 m5 q2 w2 t4 t1 q2 r2 m2 e5 t4 s2 f1 m3 r4 q1 t2 e4 w2","long":["w2","m4","f2"]},
+ "2016":{"mc":"m4 m5 m3 m3 f1 e3 e2 e1 w1 w1 q1 q2 w3 m5 m3 m3 w2 e2 e1 e5 t1 t1 w2 m5 w2","long":["t1","r4","r3"]},
+ "2015":{"mc":"m2 e2 m2 q2 t1 s1 q2 s1 m2 t3 m5 w2 m1 w2 t2 m3 w2 w1 f2 q1 e4 w1 w3 m4 q1","long":["m1","m2","f1"]},
+ "2014":{"mc":"e2 t2 m5 m3 m3 m3 e1 e2 w3 m5 w1 e4 q2 f1 s1 s1 s1 e2 m5 w3 m3 w2 e2 m2 s1","long":["t1","t1","t4"]},
+ "2013":{"mc":"m3 e1 e5 m2 m3 m2 m2 m3 m2 r1 e1 w2 t4 q2 w1 f1 t3 m2 m1 w3 r4 m2 m5 w2 w1","long":["e3","m3","s1"]},
+ "2012":{"mc":"m5 f1 m5 q2 e2 t2 t4 m3 w1 f1 w1 f1 s1 w1 m1 r1 t2 f1 t4 w1 w1 f2 f1 f1 f2","long":["e4","m3","t1"]}
 }

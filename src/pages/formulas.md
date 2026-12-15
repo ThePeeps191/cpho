@@ -27,11 +27,13 @@ $$v^2=u^2+2as\qquad v_{\min}^2=g\left(y+\sqrt{x^2+y^2}\right)\qquad R_{\text{slo
 
 $$a_c=\frac{v^2}{r}=\omega^2r\qquad\vec g_{\text{eff}}=\vec g-\vec a\qquad v=v_t\left(1-e^{-t/\tau}\right),\ \tau=\frac{v_t}g\ \text{(linear drag)}$$
 
+$$v_{\text{mid-distance}}=\sqrt{\frac{u^2+w^2}2}\qquad\text{rotor: }\mu\ge\frac{gr}{v^2}\qquad\text{spinning hoop: }T=\frac{m\omega^2R}{2\pi}$$
+
 ## Energy and momentum
 
 $$K=\frac{p^2}{2m}\qquad v_i'=2V_{cm}-v_i\qquad\frac{\Delta K}{K}=\frac{4m_1m_2}{(m_1+m_2)^2}\qquad K_{\text{lost}}=\tfrac12\mu v_{\text{rel}}^2(1-e^2)$$
 
-$$F=\dot m\,\Delta v\qquad P=Fv$$
+$$F=\dot m\,\Delta v\qquad P=Fv\qquad P_{\text{climb}}=mgv\sin\theta$$
 
 ## Oscillations
 
@@ -41,9 +43,11 @@ $$\omega=\sqrt{\frac{k_{\text{eff}}}m}\qquad T=2\pi\sqrt{\frac Lg}\qquad T=2\pi\
 
 $$v=\sqrt{\frac{GM}r}\qquad T^2=\frac{4\pi^2}{GM}a^3\qquad E=-\frac{GMm}{2a}\qquad v_{\text{esc}}=\sqrt{\frac{2GM}r}\qquad v_pr_p=v_ar_a$$
 
+$$v_{\text{launch}}^2=v_{\text{esc}}^2+v_\infty^2\qquad R_{\text{black hole}}=\frac{2GM}{c^2}$$
+
 ## Rotation
 
-$$\tau=I\alpha=\frac{dL}{dt}\qquad K=\tfrac12I\omega^2\qquad I=I_{cm}+Md^2\qquad L=I\omega=mvd$$
+$$\tau=I\alpha=\frac{dL}{dt}\qquad K=\tfrac12I\omega^2\qquad I=I_{cm}+Md^2\qquad L=I\omega=mvd\qquad W=\tau\,\Delta\theta$$
 
 Hoop $MR^2$, disc $\tfrac12MR^2$, solid sphere $\tfrac25MR^2$, shell $\tfrac23MR^2$, rod $\tfrac1{12}ML^2$ about the centre and $\tfrac13ML^2$ about an end.
 
@@ -71,9 +75,13 @@ $$E=\frac{kQ}{r^2},\ \frac\lambda{2\pi\varepsilon_0r},\ \frac\sigma{2\varepsilon
 
 $$R=\frac{\rho L}A\qquad I=nAqv_d\qquad C=\frac{\kappa\varepsilon_0A}d\qquad U=\tfrac12CV^2\qquad\tau=RC,\ \frac LR$$
 
+$$\triangle\to Y:\ R_Y=\frac{R_\triangle}3\qquad n=\frac{\rho N_A}M\qquad F_{\text{slab}}=\tfrac12V^2\frac{dC}{dx}\qquad\Delta V=\frac{It}C$$
+
 $$F=qvB=BIL\qquad r=\frac{mv}{qB}\qquad T=\frac{2\pi m}{qB}\qquad B=\frac{\mu_0I}{2\pi r},\ \frac{\mu_0I}{2R},\ \mu_0nI$$
 
 $$\mathcal E=-N\frac{d\Phi}{dt}\qquad\mathcal E=BLv\qquad\mathcal E=\tfrac12B\omega L^2\qquad q=\frac{\Delta\Phi}R\qquad F=\frac{B^2L^2v}R$$
+
+$$\frac FL=\frac{\mu_0I_1I_2}{2\pi d}\qquad\mathcal E_2=-M\frac{dI_1}{dt}\qquad\frac{V_2}{V_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2}$$
 
 ## Waves and optics
 
@@ -85,6 +93,8 @@ $$d\sin\theta=m\lambda\qquad\Delta y=\frac{\lambda D}d\qquad\Delta=2nt\cos\theta
 
 $$\theta\approx\frac{1.22\lambda}D\ \text{(resolution)}\qquad I=I_0\cos^2\theta\ \text{(polarisers)}$$
 
+$$A_{\text{sum}}=2A\cos\frac\phi2\qquad E=cB\qquad\delta_{\text{thin prism}}=(n-1)A\qquad\text{image of the Sun: }0.0093f$$
+
 ## Modern physics
 
 $$\gamma=\frac1{\sqrt{1-v^2/c^2}}\qquad\Delta t=\gamma\Delta t_0\qquad L=\frac{L_0}\gamma\qquad u=\frac{u'+v}{1+u'v/c^2}\qquad s^2=(c\Delta t)^2-\Delta x^2$$
@@ -94,3 +104,9 @@ $$E^2=(pc)^2+(mc^2)^2\qquad K=(\gamma-1)mc^2\qquad\frac vc=\frac{pc}E$$
 $$E=\frac{hc}\lambda\qquad K_{\max}=hf-W\qquad p=\frac h\lambda\qquad\Delta\lambda=\frac h{m_ec}(1-\cos\theta)\qquad E_n=-\frac{13.6\text{ eV}}{n^2}$$
 
 $$N=N_0\,2^{-t/T}\qquad A=\lambda N\qquad P_{\text{light}}=\frac Ic\ \text{or}\ \frac{2I}c$$
+
+## Estimates and geometry
+
+$$\rho=\frac{(\text{atoms per cell})\,M}{N_Aa^3}\qquad\text{noon Sun}=90^\circ-\text{latitude}\pm\text{tilt}\qquad P_{\text{flat ground}}\propto\sin(\text{height of Sun})$$
+
+In a unit cell a corner atom counts 1/8, an edge atom 1/4 and a face atom 1/2. The Earth's tilt is 23.4°.

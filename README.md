@@ -5,7 +5,8 @@ A study site for the Canadian Association of Physicists (CAP) High School Prize 
 - **Today:** the next session, step by step, with a shared timer and dates
 - **Plan:** 17 weeks and 51 sessions. Do a week's sessions on any days, in any order
 - **Lessons:** 28 lessons with diagrams and worked examples
-- **Problems:** 215 original problems with solutions, plus 12 long problems with marking schemes
+- **Problems:** 253 original problems with solutions, plus 12 long problems with marking schemes
+- **Real CAP questions by topic** at the end of each lesson, from the 2012 to 2016 papers
 - **Past papers:** links to 21 CAP papers, 24 F=ma papers and 11 USAPhO papers, with an answer sheet that times you, marks you and sorts your misses by lesson
 - **Mistakes:** every miss comes back after 7 days, then 21
 

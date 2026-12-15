@@ -60,7 +60,7 @@ for (const f of fs.readdirSync(path.join(src, 'lessons')).sort()) {
       probs.push(p); return '';
     });
     if (id[0] === 'L') { if (probs.reduce((s, p) => s + p.marks_n, 0) !== 20) fail(id + ' marks do not add to 20'); longs.push({ id, ...meta, body: block(body), parts: probs }); }
-    else { probs.forEach((p, i) => (p.id = `${id}-${i + 1}`)); lessons.push({ id, ...meta, unit: id[0], body: prose(body), probs }); }
+    else { const f = probs.findIndex(p => p.kind === 'fr'); probs.forEach((p, i) => { p.id = `${id}-${i + 1}`; if (p.kind === 'mc' && i > f) p.more = true; }); lessons.push({ id, ...meta, unit: id[0], body: prose(body), probs }); }
   }
 }
 const order = 'm1 m2 m3 m4 m5 r1 r2 r3 r4 t1 t2 t3 t4 f1 f2 e1 e2 e3 e4 e5 w1 w2 w3 q1 q2 s1 s2 s3'.split(' ');
@@ -74,6 +74,9 @@ lessons.forEach(l => (l.freq = freq[l.id] || [0, 0]));
 
 /* ---------- links inside plan steps ---------- */
 const byId = Object.fromEntries(lessons.map(l => [l.id, l])), paperBy = Object.fromEntries([...papers.cap, ...papers.fma].map(p => [p.id, p])), longBy = Object.fromEntries(longs.map(l => [l.id, l]));
+// Papers whose questions are free to use topic by topic. 2017 and 2018 are kept for mixed practice in March.
+const OPEN = [2012, 2013, 2014, 2015, 2016];
+lessons.forEach(l => (l.real = OPEN.map(y => ({ p: papers.cap.find(p => p.year === y), q: map[y].mc.split(' ').flatMap((t, i) => (t === l.id ? [i + 1] : [])), b: map[y].long.flatMap((t, i) => (t === l.id ? [i + 1] : [])) })).filter(x => x.q.length || x.b.length)));
 const pages = { mistakes: 'Mistakes', guide: 'the guide', formulas: 'Formulas' };
 const usedProblems = new Set(), usedLong = new Set();
 function link(t) {
@@ -82,13 +85,15 @@ function link(t) {
     if (byId[k]) return `<a href="lessons/${k}.html">${byId[k].title}</a>`;
     if ((m = k.match(/^(\w+)-(\d+)$/)) && byId[m[1]]) { const p = byId[m[1]].probs[m[2] - 1] || fail('no problem ' + k); if (p.kind !== 'fr') fail(k + ' is not a written problem'); usedProblems.add(k); return `<a href="lessons/${m[1]}.html#${k}">${m[1].toUpperCase()}.${m[2]}</a>`; }
     if (longBy[k]) { usedLong.add(k); return `<a href="long.html#${k}">${longBy[k].title}</a>`; }
+    if ((m = k.match(/^real:(\w+)$/))) { if (!byId[m[1]].real.length) fail('no real questions for ' + k); return `<a href="lessons/${m[1]}.html#real">real CAP questions on ${byId[m[1]].title.toLowerCase()}</a>`; }
+    if ((m = k.match(/^paper:(\w+):q(\d+)-(\d+)$/))) { const p = paperBy[m[1]] || fail('no paper ' + k); return `<a href="paper.html?id=${p.id}&amp;mode=mc&amp;q=${m[2]}-${m[3]}${m[1] === 'cap2018' ? '&amp;min=45' : ''}">${p.name}, questions ${m[2]} to ${m[3]}</a>`; }
     if ((m = k.match(/^paper:(\w+):(\w+)$/))) { const p = paperBy[m[1]] || fail('no paper ' + k); return `<a href="paper.html?id=${p.id}&amp;mode=${m[2]}">${p.name}${m[2] === 'mc' && p.kind === 'cap' ? ' multiple choice' : ''}</a>`; }
     if ((m = k.match(/^drill:([\w,]+):(\d+)$/))) { m[1].split(',').forEach(x => x === 'all' || x === 'weak' || byId[x] || fail(k)); return `<a href="drill.html?topics=${m[1]}&amp;n=${m[2]}">${m[2]} drill questions</a>`; }
     if (pages[k.slice(5)]) return `<a href="${k.slice(5)}.html">${pages[k.slice(5)]}</a>`;
     fail('bad link ' + k);
   });
 }
-const planOut = plan.map(w => ({ ...w, sessions: w.sessions.map(s => { const sum = s.steps.reduce((a, b) => a + b[0], 0); if (sum !== s.min) fail(`${s.id}: steps add to ${sum}, not ${s.min}`); return { ...s, steps: s.steps.map(([m, t]) => [m, link(t)]) }; }) }));
+const planOut = plan.map(w => ({ ...w, extra: w.extra && link(w.extra), sessions: w.sessions.map(s => { const sum = s.steps.reduce((a, b) => a + b[0], 0); if (sum !== s.min) fail(`${s.id}: steps add to ${sum}, not ${s.min}`); return { ...s, steps: s.steps.map(([m, t]) => [m, link(t)]) }; }) }));
 plan.forEach((w, i) => { if (new Date(w.start + 'T12:00Z').getUTCDay() !== 1) fail(w.id + ' is not a Monday'); if (i && (new Date(w.start) - new Date(plan[i - 1].start)) !== 6048e5) fail(w.id + ' gap'); });
 
 /* ---------- write ---------- */
@@ -96,7 +101,7 @@ const out = (p, s) => { p = path.join(root, p); fs.mkdirSync(path.dirname(p), { 
 const js = (n, v) => `window.${n}=${JSON.stringify(v).replace(/</g, '\\u003c')};\n`;
 for (const d of ['lessons', 'assets']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
 const site = { plan: planOut, units, mapped,
-  lessons: lessons.map(l => ({ id: l.id, title: l.title, unit: l.unit, freq: l.freq, mc: l.probs.filter(p => p.kind === 'mc').length, fr: l.probs.filter(p => p.kind === 'fr').map(p => p.id) })),
+  lessons: lessons.map(l => ({ id: l.id, title: l.title, unit: l.unit, freq: l.freq, mc: l.probs.filter(p => p.kind === 'mc' && !p.more).map(p => p.id), more: l.probs.filter(p => p.more).map(p => p.id), fr: l.probs.filter(p => p.kind === 'fr').map(p => p.id) })),
   longs: longs.map(l => ({ id: l.id, title: l.title, time: +l.time, topics: l.topics.split(' ') })),
   papers: { cap: papers.cap, fma: papers.fma }, map: Object.fromEntries(Object.entries(map).map(([y, m]) => ['cap' + y, { mc: m.mc.split(' '), long: m.long }])) };
 out('assets/data.js', js('SITE', site) + js('SITE_INDEX', papers.index));

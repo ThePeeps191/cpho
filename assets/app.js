@@ -61,14 +61,14 @@ function record(id, ok) {
 }
 const dueNow = () => S.m.filter(m => !m.gone && m.due <= today());
 function status(l) {
-  const got = k => k.filter(i => S.p[i] && S.p[i].ok).length, mc = got(Array.from({ length: l.mc }, (_, i) => `${l.id}-${i + 1}`)), fr = got(l.fr);
-  const tried = Array.from({ length: l.mc + l.fr.length }, (_, i) => S.p[`${l.id}-${i + 1}`]).filter(Boolean).length;
-  return { mc, fr, tried, done: mc >= Math.min(4, l.mc) && fr >= Math.min(2, l.fr.length) };
+  const got = k => k.filter(i => S.p[i] && S.p[i].ok).length, mc = got(l.mc), fr = got(l.fr);
+  const tried = [...l.mc, ...l.fr].filter(i => S.p[i]).length;
+  return { mc, fr, tried, done: mc >= Math.min(4, l.mc.length) && fr >= Math.min(2, l.fr.length) };
 }
 function weakest(n) {
-  const w = {}; const add = (t, v) => { if (L[t] && L[t].mc) w[t] = (w[t] || 0) + v; };
+  const w = {}; const add = (t, v) => { if (L[t] && L[t].mc.length) w[t] = (w[t] || 0) + v; };
   S.m.filter(m => !m.gone && m.ref).forEach(m => add(refLink(m.ref).topic, 2));
-  SITE.lessons.forEach(l => { for (let i = 1; i <= l.mc; i++) { const r = S.p[`${l.id}-${i}`]; if (r && !r.ok) add(l.id, 1); } });
+  SITE.lessons.forEach(l => [...l.mc, ...l.more].forEach(i => { if (S.p[i] && !S.p[i].ok) add(l.id, 1); }));
   return Object.entries(w).sort((a, b) => b[1] - a[1]).slice(0, n).map(x => x[0]);
 }
 
@@ -166,7 +166,7 @@ P.plan = () => {
     const ws = weeks(), wi = weekOf(ws, today());
     el.innerHTML = ws.map((w, i) => {
       const dn = w.sessions.filter(s => isDone(s.id)).length, t = w.sessions.reduce((a, s) => a + s.min, 0), open = keep ? keep.includes(w.id) : i === wi;
-      return `<details class="week ${i === wi ? 'now' : ''}" data-w="${w.id}" ${open ? 'open' : ''}><summary><span class="muted">${say(w.start)} to ${say(plus(w.start, 6))}</span><b>${esc(w.title)}</b><span class="${dn && dn === w.sessions.length ? 'tag ok' : 'muted'}">${w.sessions.length ? `${dn} of ${w.sessions.length} done, ${mins(t)}` : 'nothing planned'}</span></summary><div class="in"><p>${esc(w.goal)}</p>${w.sessions.map(s => `<div class="sess"><div class="head"><input type="checkbox" id="s${s.id}" data-sess="${s.id}" ${isDone(s.id) ? 'checked' : ''}><label for="s${s.id}"><h3>${esc(s.title)}</h3></label><span class="muted">${isDone(s.id) ? 'done ' + say(S.sess[s.id].done) : mins(s.min)}</span></div><ol>${s.steps.map(([m, x]) => `<li><span>${m} min</span><div>${x}</div></li>`).join('')}</ol></div>`).join('')}</div></details>`;
+      return `<details class="week ${i === wi ? 'now' : ''}" data-w="${w.id}" ${open ? 'open' : ''}><summary><span class="muted">${say(w.start)} to ${say(plus(w.start, 6))}</span><b>${esc(w.title)}</b><span class="${dn && dn === w.sessions.length ? 'tag ok' : 'muted'}">${w.sessions.length ? `${dn} of ${w.sessions.length} done, ${mins(t)}` : 'nothing planned'}</span></summary><div class="in"><p>${esc(w.goal)}</p>${w.sessions.map(s => `<div class="sess"><div class="head"><input type="checkbox" id="s${s.id}" data-sess="${s.id}" ${isDone(s.id) ? 'checked' : ''}><label for="s${s.id}"><h3>${esc(s.title)}</h3></label><span class="muted">${isDone(s.id) ? 'done ' + say(S.sess[s.id].done) : mins(s.min)}</span></div><ol>${s.steps.map(([m, x]) => `<li><span>${m} min</span><div>${x}</div></li>`).join('')}</ol></div>`).join('')}${w.extra ? `<p class="extra"><b>Extra, if you have time:</b> ${w.extra}</p>` : ''}</div></details>`;
     }).join('');
     el.onchange = e => { const id = e.target.dataset.sess; if (!id) return; setDone(allSessions(ws).find(s => s.id === id), e.target.checked); draw($$('details[open]', el).map(x => x.dataset.w)); const b = $(`[data-sess="${id}"]`); if (b) b.focus({ preventScroll: true }); };
   };
@@ -175,13 +175,13 @@ P.plan = () => {
 
 P.lessons = () => $$('[data-status]').forEach(c => {
   const st = status(L[c.dataset.status]), l = L[c.dataset.status];
-  c.innerHTML = st.done ? '<span class="tag ok">Passed</span>' : st.tried ? `<span class="tag mid">${st.mc + st.fr} of ${l.mc + l.fr.length} right</span>` : '<span class="muted">Not started</span>';
+  c.innerHTML = st.done ? '<span class="tag ok">Passed</span>' : st.tried ? `<span class="tag mid">${st.mc + st.fr} of ${l.mc.length + l.fr.length} right</span>` : '<span class="muted">Not started</span>';
 });
 
 /* problems on lesson pages */
 P.lesson = () => {
   const id = document.body.dataset.id, l = L[id];
-  const rail = () => { const st = status(l), b = $('#railstat'); if (b) b.innerHTML = `${l.mc ? `Checks: ${st.mc} of ${l.mc}<br>` : ''}${l.fr.length ? `Written: ${st.fr} of ${l.fr.length}<br>` : ''}${st.done ? '<span class="tag ok">Passed</span>' : `<span class="muted">Pass with ${l.mc ? `${Math.min(4, l.mc)} checks and ` : ''}${Math.min(2, l.fr.length)} written</span>`}`; };
+  const rail = () => { const st = status(l), b = $('#railstat'); if (b) b.innerHTML = `${l.mc.length ? `Checks: ${st.mc} of ${l.mc.length}<br>` : ''}${l.fr.length ? `Written: ${st.fr} of ${l.fr.length}<br>` : ''}${st.done ? '<span class="tag ok">Passed</span>' : `<span class="muted">Pass with ${l.mc.length ? `${Math.min(4, l.mc.length)} checks and ` : ''}${Math.min(2, l.fr.length)} written</span>`}`; };
   const draw = p => {
     const r = S.p[p.id], st = $('.was', p); if (st) st.textContent = r ? (r.ok ? `solved ${say(r.d)}` : `missed ${say(r.d)}`) : '';
     $$('.self .btn', p).forEach(b => b.classList.toggle('on', !!r && (b.dataset.self === '1') === r.ok));
@@ -201,6 +201,14 @@ P.lesson = () => {
       if (b.dataset.self) { const ok = b.dataset.self === '1'; record(p.id, ok); const m = $('.say', p); m.hidden = false; m.className = 'say ' + (ok ? 'right' : 'wrong'); m.textContent = ok ? 'Marked as solved.' : 'Added to your mistakes. It will come back in a week.'; draw(p); rail(); }
     });
   });
+  $$('[data-real]').forEach(b => {
+    const id = b.dataset.real, paint = () => { const r = S.p[id]; b.classList.toggle('right', !!r && r.ok); b.classList.toggle('wrong', !!r && !r.ok); b.title = r ? (r.ok ? 'Right' : 'Missed') : 'Not tried'; };
+    b.onclick = () => { // blank, right, missed, blank
+      const r = S.p[id]; if (!r) record(id, true); else if (r.ok) record(id, false); else { delete S.p[id]; S.m = S.m.filter(m => m.ref !== id); save(); } paint();
+    }; paint();
+  });
+  const target = location.hash && document.getElementById(location.hash.slice(1)), shut = target && target.closest('details');
+  if (shut) { shut.open = true; target.scrollIntoView(); }
   rail();
 };
 
@@ -218,7 +226,7 @@ P.drill = () => {
   const want = params.get('topics'), n0 = +params.get('n') || 10;
   const setup = () => {
     const weak = weakest(5), pre = !want || want === 'all' ? null : want === 'weak' ? weak : want.split(',');
-    el.innerHTML = `<h1>Drill</h1><p>Random multiple choice from the lessons, with no feedback until the end. Questions you haven't seen come first.</p>${want === 'weak' ? `<div class="note"><p>${weak.length ? `Your weakest topics right now: ${weak.map(t => esc(L[t].title)).join('; ')}.` : 'No misses recorded yet, so this drill uses every topic.'}</p></div>` : ''}<form class="sheet">${Object.entries(SITE.units).map(([u, nm]) => { const ls = SITE.lessons.filter(l => l.unit === u && l.mc); return `<fieldset><legend>${nm}</legend><div class="topics">${ls.map(l => `<label class="chip"><input type="checkbox" value="${l.id}" ${!pre || !pre.length || pre.includes(l.id) ? 'checked' : ''}><span>${esc(l.title)}</span></label>`).join('')}</div></fieldset>`; }).join('')}
+    el.innerHTML = `<h1>Drill</h1><p>Random multiple choice from the lessons, with no feedback until the end. Questions you haven't seen come first.</p>${want === 'weak' ? `<div class="note"><p>${weak.length ? `Your weakest topics right now: ${weak.map(t => esc(L[t].title)).join('; ')}.` : 'No misses recorded yet, so this drill uses every topic.'}</p></div>` : ''}<form class="sheet">${Object.entries(SITE.units).map(([u, nm]) => { const ls = SITE.lessons.filter(l => l.unit === u && l.mc.length); return `<fieldset><legend>${nm}</legend><div class="topics">${ls.map(l => `<label class="chip"><input type="checkbox" value="${l.id}" ${!pre || !pre.length || pre.includes(l.id) ? 'checked' : ''}><span>${esc(l.title)}</span></label>`).join('')}</div></fieldset>`; }).join('')}
       <div class="row"><button type="button" class="btn small" data-all="1">Select all</button><button type="button" class="btn small" data-all="0">Clear</button></div><div class="row" style="margin-top:1.2rem"><label class="f">Questions<select id="n">${[5, 10, 15, 20, 25].concat([4].filter(x => x === n0)).sort((a, b) => a - b).map(x => `<option ${x === n0 ? 'selected' : ''}>${x}</option>`).join('')}</select></label><label class="f">Time per question<select id="pace"><option value="3">3 min (exam pace)</option><option value="2.5">2.5 min</option><option value="2">2 min</option></select></label></div><p style="margin-top:1.2rem"><button class="btn main">Start drill</button></p></form>`;
     el.onclick = e => { const a = e.target.dataset.all; if (a) $$('.chip input', el).forEach(c => (c.checked = a === '1')); };
     $('form', el).onsubmit = e => {
@@ -254,26 +262,26 @@ P.papers = () => {
 };
 P.paper = () => {
   const el = $('#app'), p = paperOf(params.get('id')); if (!p) { el.innerHTML = '<h1>That paper isn\'t in the list</h1><p><a href="papers.html">All papers</a></p>'; return; }
-  const cap = p.kind === 'cap', mode = cap ? params.get('mode') || 'full' : 'mc', map = SITE.map[p.id];
-  const r = S.papers[p.id] ||= { ans: Array(25).fill(null), flag: [], key: Array(25).fill(null), long: [null, null, null] }; let marking = !!r.saved || r.key.some(x => x != null);
+  const cap = p.kind === 'cap', mode = cap ? params.get('mode') || 'full' : 'mc', map = SITE.map[p.id], part = (params.get('q') || '').match(/^(\d+)-(\d+)$/), rows = Array.from({ length: 25 }, (_, i) => i).filter(i => !part || (i + 1 >= +part[1] && i + 1 <= +part[2]));
+  const r = S.papers[p.id] ||= { ans: Array(25).fill(null), flag: [], key: Array(25).fill(null), long: [null, null, null] }; let marking = rows.some(i => r.key[i] != null);
   const strict = !cap || !!map || p.year > 2011; // papers before 2012 don't all have 25 questions
-  const time = mode === 'mc' ? 75 : mode === 'long' ? 66 : 180; document.title = p.name;
+  const time = part ? (params.get('min') ? +params.get('min') : rows.length * 3) : mode === 'mc' ? 75 : mode === 'long' ? 66 : 180; document.title = p.name;
   const solText = p.sol ? `<a class="btn" href="${p.sol}" target="_blank" rel="noopener">Open the solutions</a>` : `<a class="btn" href="${SITE_INDEX}" target="_blank" rel="noopener">Find the solutions on UBC's page</a>`;
   const draw = () => {
     const showMC = mode !== 'long', known = r.key.filter(x => x != null).length, right = r.key.filter((k, i) => k != null && k === r.ans[i]).length;
-    const lg = r.long.filter(x => x != null), lt = lg.reduce((a, b) => a + b, 0), of = strict ? 25 : known, ready = strict ? known === 25 : known > 9;
+    const lg = r.long.filter(x => x != null), lt = lg.reduce((a, b) => a + b, 0), of = strict && !part ? 25 : known, ready = part ? rows.every(i => r.key[i] != null) : strict ? known === 25 : known > 9;
     const bad = r.key.map((k, i) => (k != null && k !== r.ans[i] ? i : -1)).filter(i => i >= 0), by = {};
     if (map) bad.forEach(i => (by[map.mc[i]] ||= []).push(i + 1));
-    el.innerHTML = `<h1>${p.name}${mode === 'mc' && cap ? ' multiple choice' : mode === 'long' ? ' long problems' : ''}</h1>
-    <p>${mode === 'mc' ? `25 questions in 75 minutes.${cap ? ' Ignore Section B for now.' : ' Calculators are fine. Mechanics only.'}` : mode === 'long' ? 'Choose two of the three long problems, 33 minutes each. Write them out as if they were being marked.' : 'Three hours for everything. About 65 minutes on the multiple choice, 33 on each long problem, and the rest to check.'}</p>
+    el.innerHTML = `<h1>${p.name}${part ? `, questions ${part[1]} to ${part[2]}` : mode === 'mc' && cap ? ' multiple choice' : mode === 'long' ? ' long problems' : ''}</h1>
+    <p>${part ? `${rows.length} questions in ${time} minutes, mixed topics.` : mode === 'mc' ? `25 questions in 75 minutes.${cap ? ' Ignore Section B for now.' : ' Calculators are fine. Mechanics only.'}` : mode === 'long' ? 'Choose two of the three long problems, 33 minutes each. Write them out as if they were being marked.' : 'Three hours for everything. About 65 minutes on the multiple choice, 33 on each long problem, and the rest to check.'}</p>
     <div class="row"><a class="btn main" href="${p.exam || SITE_INDEX}" target="_blank" rel="noopener">${p.exam ? 'Open the paper' : "Find the paper on UBC's page"}</a><button class="btn" data-clock>Start ${mins(time)} timer</button>${cap ? `<span class="muted">Show: ${['mc', 'long', 'full'].filter(m => m !== mode).map(m => `<a href="paper.html?id=${p.id}&amp;mode=${m}">${{ mc: 'multiple choice only', long: 'long problems only', full: 'full paper' }[m]}</a>`).join(', ')}</span>` : ''}</div>
     ${strict ? '' : '<div class="note"><p>Papers this old don\'t all have 25 questions. Leave the extra rows blank.</p></div>'}${p.id === 'cap2026' ? '<div class="note"><p>The 2026 paper is on UBC\'s page, in one file with its solutions. Stop scrolling before the solutions start.</p></div>' : ''}
-    <div class="stack" style="margin-top:1.5rem">${showMC ? `<section class="sheet"><div class="bar"><h2>${marking ? 'Marking' : 'Answer sheet'}</h2><span class="muted">${marking ? `${known} of 25 marked` : `${r.ans.filter(x => x != null).length} of 25 answered`}</span></div><p class="muted">${marking ? 'Choose the <b>official</b> answer for each question. Your own answer has a thick ring.' : 'Wrong answers cost nothing, so fill in every row. Use the ? for guesses.'}</p>
-      <div class="sheetgrid">${r.ans.map((a, i) => `<div class="q"><b>${i + 1}</b><div class="ls">${[0, 1, 2, 3, 4].map(j => { const k = r.key[i]; let c = ''; if (marking) { if (a === j) c += ' mine'; if (k === j) c += k === a ? ' right' : ' sel'; else if (k != null && a === j) c += ' wrong'; } else if (a === j) c = ' sel'; return `<button class="ltr${c}" data-q="${i}" data-j="${j}" aria-pressed="${marking ? k === j : a === j}" aria-label="Question ${i + 1}, ${'ABCDE'[j]}">${'ABCDE'[j]}</button>`; }).join('')}<button class="ltr flag${r.flag.includes(i) ? ' sel' : ''}" data-flag="${i}" aria-label="Question ${i + 1} was a guess" aria-pressed="${r.flag.includes(i)}">?</button></div></div>`).join('')}</div>
+    <div class="stack" style="margin-top:1.5rem">${showMC ? `<section class="sheet"><div class="bar"><h2>${marking ? 'Marking' : 'Answer sheet'}</h2><span class="muted">${marking ? `${rows.filter(i => r.key[i] != null).length} of ${rows.length} marked` : `${rows.filter(i => r.ans[i] != null).length} of ${rows.length} answered`}</span></div><p class="muted">${marking ? 'Choose the <b>official</b> answer for each question. Your own answer has a thick ring.' : 'Wrong answers cost nothing, so fill in every row. Use the ? for guesses.'}</p>
+      <div class="sheetgrid">${rows.map(i => [r.ans[i], i]).map(([a, i]) => `<div class="q"><b>${i + 1}</b><div class="ls">${[0, 1, 2, 3, 4].map(j => { const k = r.key[i]; let c = ''; if (marking) { if (a === j) c += ' mine'; if (k === j) c += k === a ? ' right' : ' sel'; else if (k != null && a === j) c += ' wrong'; } else if (a === j) c = ' sel'; return `<button class="ltr${c}" data-q="${i}" data-j="${j}" aria-pressed="${marking ? k === j : a === j}" aria-label="Question ${i + 1}, ${'ABCDE'[j]}">${'ABCDE'[j]}</button>`; }).join('')}<button class="ltr flag${r.flag.includes(i) ? ' sel' : ''}" data-flag="${i}" aria-label="Question ${i + 1} was a guess" aria-pressed="${r.flag.includes(i)}">?</button></div></div>`).join('')}</div>
       <div class="row">${marking ? `<button class="btn" data-mark="0">Back to my answers</button>${solText}` : '<button class="btn main" data-mark="1">I\'m finished, mark it</button>'}</div></section>` : ''}
     ${mode !== 'mc' ? `<section class="sheet"><h2>Long problems</h2><p class="muted">Give yourself a mark out of 20 for each, after reading the official solution. Leave a problem blank if you didn't try it.</p><div class="row">${r.long.map((v, i) => `<label class="f">Problem ${i + 1}<input type="number" min="0" max="20" data-long="${i}" value="${v == null ? '' : v}" style="width:6rem"></label>`).join('')}${showMC ? '' : solText}</div></section>` : ''}
     ${(marking && known) || (mode === 'long' && lg.length) || (mode === 'full' && lg.length) ? `<section class="sheet"><h2>Result</h2><div class="row" style="gap:2.5rem;margin:.8rem 0">${showMC && known ? `<div><div class="big">${right} of ${of}</div>multiple choice${r.flag.length ? `, ${r.flag.filter(i => r.key[i] != null && r.key[i] === r.ans[i]).length} of ${r.flag.length} guesses right` : ''}</div>` : ''}${lg.length ? `<div><div class="big">${lt} of ${lg.length * 20}</div>long problems</div>` : ''}${ready && lg.length === 3 ? `<div><div class="big">${Math.round(right / of * 40 + lt)}%</div>weighted total</div>` : ''}</div>
-      <div class="row"><button class="btn main" data-save ${showMC && mode !== 'full' && !ready ? 'disabled' : ''}>${r.saved ? 'Save again' : 'Save result and log misses'}</button>${r.saved ? `<span class="muted">Saved ${say(r.saved)}</span>` : showMC && !ready ? `<span class="muted">${strict ? `${25 - known} still to mark` : 'Mark every question first'}</span>` : ''}</div>
+      <div class="row"><button class="btn main" data-save ${showMC && mode !== 'full' && !ready ? 'disabled' : ''}>${r.saved ? 'Save again' : 'Save result and log misses'}</button>${r.saved ? `<span class="muted">Saved ${say(r.saved)}</span>` : showMC && !ready ? `<span class="muted">${strict || part ? `${rows.filter(i => r.key[i] == null).length} still to mark` : 'Mark every question first'}</span>` : ''}</div>
       ${r.saved && bad.length && map ? `<h3 style="margin-top:1.4rem">Where the misses came from</h3><div class="scroll"><table><thead><tr><th>Lesson</th><th>Questions</th></tr></thead><tbody>${Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([t, q]) => `<tr><td><a href="lessons/${t}.html">${esc(L[t].title)}</a></td><td>${q.join(', ')}</td></tr>`).join('')}</tbody></table></div>` : ''}${r.saved && !map && bad.length ? `<p class="muted" style="margin-top:1rem">This paper has no topic map${cap ? '' : ', but every question on it is mechanics or rotation'}. Tag the misses yourself in <a href="mistakes.html">your mistakes</a>.</p>` : ''}</section>` : ''}</div>`;
   };
   draw();
@@ -281,10 +289,10 @@ P.paper = () => {
     const b = e.target.closest('button'); if (!b) return; const y = scrollY;
     if (b.dataset.q) { const i = +b.dataset.q, j = +b.dataset.j, a = marking ? r.key : r.ans; a[i] = a[i] === j ? null : j; save(); draw(); const f = $(`[data-q="${i}"][data-j="${j}"]`); if (f) f.focus({ preventScroll: true }); scrollTo(0, y); }
     if (b.dataset.flag) { const i = +b.dataset.flag; r.flag = r.flag.includes(i) ? r.flag.filter(x => x !== i) : [...r.flag, i]; save(); draw(); scrollTo(0, y); }
-    if (b.dataset.mark) { marking = b.dataset.mark === '1'; if (marking) { const k = r.ans.filter(x => x == null).length; if (k && strict && !confirm(`${k} blank. Blanks always score zero, so guess first. Mark it anyway?`)) { marking = false; return; } if (S.timer && S.timer.label === p.name) S.timer = null; save(); tick(); } draw(); scrollTo(0, 0); }
+    if (b.dataset.mark) { marking = b.dataset.mark === '1'; if (marking) { const k = rows.filter(i => r.ans[i] == null).length; if (k && strict && !confirm(`${k} blank. Blanks always score zero, so guess first. Mark it anyway?`)) { marking = false; return; } if (S.timer && S.timer.label === p.name) S.timer = null; save(); tick(); } draw(); scrollTo(0, 0); }
     if (b.dataset.clock != null) startClock(time, p.name);
     if (b.dataset.save != null) {
-      if (r.key.some(x => x != null)) { r.of = strict ? 25 : r.key.filter(x => x != null).length; r.score = r.key.filter((k, i) => k != null && k === r.ans[i]).length; r.key.forEach((k, i) => { if (k != null && k !== r.ans[i]) miss(`${p.id}-q${i + 1}`); }); }
+      if (r.key.some(x => x != null)) { r.of = strict && !part ? 25 : r.key.filter(x => x != null).length; r.score = r.key.filter((k, i) => k != null && k === r.ans[i]).length; r.key.forEach((k, i) => { if (k != null && k !== r.ans[i]) miss(`${p.id}-q${i + 1}`); }); }
       r.long.forEach((v, i) => { if (v != null && v < 12) miss(`${p.id}-b${i + 1}`); });
       r.saved = today(); save(); draw(); scrollTo(0, y);
     }

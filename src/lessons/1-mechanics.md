@@ -54,6 +54,12 @@ Check the limits. With $\alpha=0$ you get $v^2/g$, the flat-ground maximum. With
 Average speed is total distance over total time. If you drive equal **distances** at two speeds, the average is $2v_1v_2/(v_1+v_2)$. If you drive for equal **times**, it's the ordinary mean.
 :::
 
+### Also worth knowing
+
+- **Halfway along in distance** under constant acceleration, the speed is $\sqrt{(u^2+w^2)/2}$, which is more than the average of the two speeds.
+- Something dropped from a moving vehicle keeps the vehicle's velocity. People in different frames disagree about its path but agree on when it lands.
+- Two trains passing in opposite directions take (sum of lengths) ÷ (sum of speeds).
+
 ?mc d1 C
 Two balls leave the same point at the same moment. One is thrown horizontally at 12 m/s and the other straight up at 5.0 m/s. Both are still in the air 2.0 s later. How far apart are they then? Ignore air resistance.
 a) 14 m
@@ -147,6 +153,28 @@ check: 40*15/25 ~ 24
 check: 40*20/625 ~ 1.28
 ?end
 
+?mc d1 B
+A car speeds up uniformly from 10 m/s to 30 m/s. Halfway along the distance, its speed is closest to
+a) 20 m/s
+b) 22 m/s
+c) 25 m/s
+d) 27 m/s
+sol:
+$\sqrt{(10^2+30^2)/2}=22.4$ m/s. It passes 20 m/s halfway through the **time**, which is earlier along the road.
+check: sqrt(500) ~ 22.4
+?end
+
+?mc d1 D
+Two trains, 150 m and 250 m long, travel in opposite directions at 20 m/s and 30 m/s on parallel tracks. How long do they take to pass each other completely?
+a) 2 s
+b) 5 s
+c) 40 s
+d) 8 s
+sol:
+They must cover 400 m at a relative speed of 50 m/s.
+check: 400/50 ~ 8
+?end
+
 === m2
 title: Forces, constraints and circular motion
 goal: Set up any force problem quickly, including friction with two blocks, moving pulleys, drag and accelerating frames.
@@ -209,6 +237,14 @@ Together, $F=(m_1+m_2)a_{\max}=11.0$ N. Notice that you analyse the block fricti
 :::trap
 On a scale, the reading is the normal force. Averaged over a full repeating cycle (juggling, bouncing, breathing), the normal force equals the total weight, because the average acceleration is zero.
 :::
+
+### Also worth knowing
+
+- **Pushed blocks in contact:** the force between them is whatever accelerates the block in front, so it depends on which block you push.
+- **Throwing a ball up with drag:** on the way up, drag and gravity both point down, so the acceleration is more than $g$. At the top it's exactly $g$. On the way down it's less. The trip down takes longer.
+- **Person on the wall of a spinning drum:** the wall's push is the centripetal force and friction holds up the weight, so $\mu\ge gr/v^2$.
+- **Tension in a spinning hoop:** a short arc of mass $\lambda R\,\phi$ is pulled inward by $T\phi$, so $T=\lambda v^2=\dfrac{m\omega^2R}{2\pi}$.
+- Some materials, such as rubber and putty, resist a fast stretch more than a slow one.
 
 ?mc d1 B
 A helium balloon floats on a string tied to the floor of a car. The car brakes hard. Relative to the car, the balloon
@@ -306,6 +342,38 @@ check: 4/9.81*log(20) ~ 1.22
 check: 4*(4/9.81*log(20)-4/9.81*0.95) ~ 3.34
 ?end
 
+?mc d2 C
+Riders stand against the inside wall of a spinning drum of radius 3.0 m. The floor drops away. With $\mu_s=0.40$, the slowest wall speed that keeps them from sliding is
+a) 3.4 m/s
+b) 5.4 m/s
+c) 8.6 m/s
+d) 12 m/s
+sol:
+The wall pushes with $N=mv^2/r$ and friction must hold $mg$: $v^2=\dfrac{gr}\mu=\dfrac{9.81(3.0)}{0.40}$, so $v=8.6$ m/s.
+check: sqrt(9.81*3/0.4) ~ 8.58
+?end
+
+?mc d2 A
+A ball is thrown straight up, and air drag grows with speed. Its acceleration has the greatest magnitude
+a) just after it leaves the hand
+b) at the top
+c) halfway down
+d) just before it lands
+sol:
+On the way up drag and gravity both point down, and drag is largest when the ball is fastest. On the way down they oppose each other.
+?end
+
+?mc d3 B
+A thin hoop of mass 0.50 kg and radius 0.20 m spins about its centre at 100 rad/s. The tension in the hoop is about
+a) 16 N
+b) 160 N
+c) 500 N
+d) 1000 N
+sol:
+$T=\dfrac{m\omega^2R}{2\pi}=\dfrac{0.50(10^4)(0.20)}{6.28}=159$ N. Half the hoop needs centripetal force, and it is pulled at two ends.
+check: 0.5*1e4*0.2/(2*pi) ~ 159
+?end
+
 === m3
 title: Energy, momentum and collisions
 goal: Decide what is conserved in seconds, and use the centre-of-mass frame to make collisions trivial.
@@ -361,6 +429,12 @@ The belt must give each kilogram horizontal momentum $v$, so $F=\dot mv$ and the
 :::ex Minimum height for a loop
 A block slides without friction into a loop of radius $R$. At the top the normal force is zero in the critical case, so $v^2=gR$. Energy from height $h$: $g(h-2R)=\tfrac12gR$, so $h=\tfrac52R$. A rolling ball needs a little more; see the rolling lesson.
 :::
+
+### Also worth knowing
+
+- **Glancing bounce off a smooth moving surface:** only the velocity component at right angles to the surface changes. Reverse it in the surface's frame. The component along the surface stays the same.
+- **The tablecloth trick:** friction gives the plate an impulse $\mu mg\,\Delta t$. If $\Delta t$ is tiny, so is the plate's speed.
+- Climbing a slope at speed $v$ costs $mgv\sin\theta$ on top of drag. Coasting down at constant speed means drag equals $mg\sin\theta$.
 
 ?mc d1 D
 A 60 g ball moving at 10 m/s meets a truck coming toward it at 15 m/s. The collision is elastic. The ball rebounds at
@@ -461,6 +535,28 @@ check: 2*1.64/0.36 ~ 9.11
 check: sqrt(4/9.81)*9 ~ 5.75
 ?end
 
+?mc d3 D
+A ball approaches a smooth wall with velocity components 4.0 m/s toward the wall and 3.0 m/s along it. The wall, which is very heavy, moves toward the ball at 2.0 m/s. The bounce is elastic. The ball leaves with speed
+a) 5.0 m/s
+b) 6.7 m/s
+c) 7.6 m/s
+d) 8.5 m/s
+sol:
+Along the wall nothing changes: 3.0 m/s. At right angles, the approach speed is 6.0 relative to the wall, so it leaves at $6.0+2.0=8.0$ m/s. The speed is $\sqrt{8.0^2+3.0^2}=8.5$ m/s.
+check: hypot(8,3) ~ 8.54
+?end
+
+?mc d1 A
+A cyclist and bike of total mass 80 kg climb a road that rises 5.0 m for every 100 m of road, at 5.0 m/s. Compared with riding on the level at the same speed, the extra power needed is about
+a) 200 W
+b) 390 W
+c) 20 W
+d) 80 W
+sol:
+$mgv\sin\theta=80(9.81)(5.0)(0.050)=196$ W.
+check: 80*9.81*5*0.05 ~ 196
+?end
+
 === m4
 title: Oscillations
 goal: Find the frequency of anything that wobbles, using forces or energy.
@@ -510,6 +606,11 @@ The whole liquid moves, so the mass is $\rho AL$ and $\omega=\sqrt{2g/L}$. Densi
 :::trap
 "Is it exactly simple harmonic?" is a favourite follow-up. It is exact only if the restoring force is exactly proportional to displacement. A mass on an ideal spring: yes. A pendulum, or a mass pulled sideways on a stretched cord: only for small amplitudes.
 :::
+
+### Also worth knowing
+
+- **Endless combinations of springs** turn into a geometric series. Springs $k,2k,4k,\dots$ end to end give $\dfrac1{k_{\text{eff}}}=\dfrac1k\left(1+\tfrac12+\tfrac14+\dots\right)=\dfrac2k$.
+- **In orbit** a pendulum doesn't swing, because $g_{\text{eff}}=0$, but a mass on a spring keeps the same period. Astronauts are weighed that way.
 
 ?mc d2 C
 A spring is cut into three equal pieces. The same mass is attached to all three pieces in parallel. Its frequency compared with the original spring is
@@ -602,6 +703,38 @@ Each swing takes longer, so the clock runs slow by $3.14\times10^{-4}\times86\,4
 check: 2000/6.37e6*86400 ~ 27.1
 ?end
 
+?mc d2 C
+A mass hung gently on a spring stretches it by 10 cm. It is then pulled down a little and released. Its period is about
+a) 0.10 s
+b) 0.32 s
+c) 0.63 s
+d) 2.0 s
+sol:
+At rest $kx_0=mg$, so $\omega^2=k/m=g/x_0$ and $T=2\pi\sqrt{x_0/g}=0.63$ s. You need neither the mass nor the spring constant.
+check: 2*pi*sqrt(0.1/9.81) ~ 0.634
+?end
+
+?mc d2 A
+Springs of constants $k$, $2k$, $4k$, $8k$ and so on, without end, are joined end to end. The whole chain acts like one spring of constant
+a) $k/2$
+b) $k$
+c) $2k$
+d) $0$
+sol:
+In series the inverses add: $\dfrac1k\left(1+\tfrac12+\tfrac14+\dots\right)=\dfrac2k$.
+check: 1/sum(0.5**i for i in range(60)) ~ 0.5
+?end
+
+?mc d1 D
+A pendulum and a mass on a spring each have a period of 1.0 s on the ground. In a space station in orbit their periods are
+a) both 1.0 s
+b) pendulum 1.0 s, and the mass on the spring doesn't oscillate
+c) both longer than 1.0 s
+d) mass on a spring 1.0 s, and the pendulum doesn't oscillate
+sol:
+The pendulum needs weight to pull it back, and in free fall it has none. The spring pulls just as it did on the ground.
+?end
+
 === m5
 title: Gravity and orbits
 goal: Solve any orbit question with energy, angular momentum and Kepler's third law.
@@ -644,6 +777,13 @@ Its speed is now more than circular speed at that radius, so it climbs. The burn
 :::trap
 Height above the surface is not the orbital radius. Add the Earth's radius before doing anything else.
 :::
+
+### Also worth knowing
+
+- Light itself can't escape from a mass squeezed inside $R=\dfrac{2GM}{c^2}$, which you get by setting $v_{\text{esc}}=c$.
+- At the equator the Earth's rotation lowers the measured $g$ by $\omega^2R=0.034$ m/s².
+- **Escaping a planet and then its star:** energy near the planet gives $v_{\text{launch}}^2=v_{\text{esc}}^2+v_\infty^2$, where $v_\infty$ is the speed left over, relative to the planet. Launching forward along the planet's orbit, you need $v_\infty=(\sqrt2-1)v_{\text{orbit}}$ to leave the star as well.
+- Two bodies always pull on each other with equal forces, whatever their masses.
 
 ?mc d1 C
 A planet has the same density as Earth and twice the radius. Its escape speed compared with Earth's is
@@ -736,3 +876,15 @@ $v_a=v_p\,r_p/r_a=9.50(6.67/20.7)=3.06$ km/s.
 check: (2*3.98e14/(2*(3.98e14/6.67e6-9500**2/2))-6.67e6-6.37e6)/1e3 ~ 14320
 check: 9.5*6.67e6/(2*3.98e14/(2*(3.98e14/6.67e6-9500**2/2))-6.67e6) ~ 3.06
 ?end
+
+?mc d1 B
+Because the Earth rotates, a scale at the equator reads less than it would on a non-rotating Earth. The measured value of $g$ is lower by about
+a) 0.0034 m/s²
+b) 0.034 m/s²
+c) 0.34 m/s²
+d) 3.4 m/s²
+sol:
+$\omega^2R=\left(7.29\times10^{-5}\right)^2(6.37\times10^6)=0.034$ m/s².
+check: (2*pi/86164)**2*6.37e6 ~ 0.0339
+?end
+

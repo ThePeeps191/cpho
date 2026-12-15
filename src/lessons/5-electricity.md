@@ -59,6 +59,12 @@ The field is **uniform** throughout the overlap. Shrinking $\vec s$ turns this i
 Zero field doesn't mean zero potential, and zero potential doesn't mean zero field. Midway between two equal positive charges $E=0$ but $V\neq0$. Midway between $+q$ and $-q$, $V=0$ but $E\neq0$.
 :::
 
+### Also worth knowing
+
+- **Identical spheres that touch** share the total charge equally. Add the charges with their signs, then halve.
+- **A charge anywhere inside a neutral hollow metal sphere** makes the same field outside as if it sat at the centre. The outside can't tell where it is.
+- In a material that fills all the space, forces between charges drop by the factor $\kappa$. A slab that fills only part of the gap doesn't simply screen: its near face gets opposite charge, so add the forces from the induced charges.
+
 ?mc d2 C
 Twelve equal positive charges $q$ sit at the hour marks of a clock face of radius $r$. The charge at 3 o'clock is removed. The field at the centre is
 a) zero
@@ -143,6 +149,27 @@ check: 8.99e9*25e-18/(4*9e-4) ~ 6.24e-5
 check: 2*8.99e9*5e-9/9e-4 ~ 9.99e4
 ?end
 
+?mc d2 C
+Two identical small metal spheres carry +6 µC and −2 µC. They touch and are then returned to their original distance. The force between them is now
+a) the same size, attractive
+b) 1/3 as large, attractive
+c) 1/3 as large, repulsive
+d) 4/3 as large, repulsive
+sol:
+Each ends with $(6-2)/2=+2$ µC. The product goes from 12 to 4 and the sign changes.
+check: 4/12 ~ 0.3333
+?end
+
+?mc d2 A
+A point charge is held off-centre inside a neutral hollow metal sphere, without touching it. Outside the sphere, the electric field is
+a) the same as for that charge at the sphere's centre
+b) strongest on the side nearest the charge
+c) zero
+d) the same as if the sphere weren't there
+sol:
+Induced charge on the inner surface cancels the charge for everything in the metal. The equal charge left on the outer surface spreads evenly, since it feels nothing from inside.
+?end
+
 === e2
 title: Circuits
 goal: Solve any resistor network by node voltages or symmetry, and reason about bulbs, diodes and drift speed.
@@ -196,6 +223,12 @@ The golden ratio, about $1.618R$.
 :::trap
 Adding a resistor in parallel always **lowers** the total resistance, however large that resistor is. Cutting any wire in a network can only raise it or leave it the same.
 :::
+
+### Also worth knowing
+
+- A triangle of three equal resistors $R$ can be replaced by a star of three resistors $R/3$ joined at the centre. It rescues networks with no symmetry.
+- Internal resistances of batteries in series always add, even if one battery is reversed. Only the emfs subtract.
+- Free electrons per volume come from the density: $n=\rho N_A/M$ for one free electron per atom.
 
 ?mc d1 D
 A wire is stretched uniformly to twice its length. Its resistance becomes
@@ -287,6 +320,28 @@ The electrons are everywhere in the wire already. Closing the switch sends a cha
 check: 2/(5/(8.5e28*1e-6*1.6e-19))/3600 ~ 1.51
 ?end
 
+?mc d2 D
+Three 6.0 Ω resistors form a triangle. The equivalent star, joined at a centre point, has three resistors of
+a) 18 Ω
+b) 6.0 Ω
+c) 3.0 Ω
+d) 2.0 Ω
+sol:
+$R/3$. Check between two corners: the triangle gives $6\parallel12=4.0$ Ω and the star gives $2.0+2.0$.
+check: 1/(1/6+1/12) ~ 4
+?end
+
+?mc d2 B
+A 9.0 V battery (internal resistance 1.0 Ω) and a 1.5 V battery (0.50 Ω) are in series with a 6.0 Ω resistor, but the small one is the wrong way around. The current is
+a) 1.4 A
+b) 1.0 A
+c) 1.2 A
+d) 0.83 A
+sol:
+The emfs oppose: 7.5 V. The resistances all add: 7.5 Ω.
+check: 7.5/7.5 ~ 1
+?end
+
 === e3
 title: Capacitors and RC circuits
 goal: Know the state of a capacitor at the first instant and after a long time, and what happens in between.
@@ -339,6 +394,11 @@ A capacitor $C$ at voltage $V$ is connected to an identical uncharged one. Charg
 :::trap
 Don't combine capacitors as series or parallel if they start with different charges. Use charge conservation on each isolated piece of the circuit instead.
 :::
+
+### Also worth knowing
+
+- **A slab is pulled into a charged capacitor.** At fixed voltage the force is $F=\tfrac12V^2\dfrac{dC}{dx}=\dfrac{\varepsilon_0(\kappa-1)wV^2}{2d}$ for plates of width $w$. The same force lifts a liquid up between the plates.
+- **Draining at constant current** isn't exponential: $\Delta V=It/C$, a straight line. This is how you find how long a capacitor can run a device that needs a minimum voltage.
 
 ?mc d2 B
 A charged capacitor is disconnected from its battery, and its plates are pulled apart to twice the distance. The energy stored
@@ -428,6 +488,27 @@ If you try the same thing at constant $V$, $\tfrac12CV^2$ **falls** as $x$ grows
 check: 8.85e-12*0.01*500**2/(2*1e-6) ~ 0.0111
 ?end
 
+?mc d1 C
+A 10 F capacitor charged to 5.0 V supplies a device with a constant 0.50 A. The device stops working below 3.0 V. It runs for
+a) 10 s
+b) 20 s
+c) 40 s
+d) 100 s
+sol:
+$t=\dfrac{C\,\Delta V}I=\dfrac{10(2.0)}{0.50}=40$ s. At constant current the voltage falls in a straight line.
+check: 10*2/0.5 ~ 40
+?end
+
+?mc d2 A
+A plastic slab is held partway between the plates of a capacitor that stays connected to a battery. When released, the slab
+a) is pulled farther in
+b) is pushed out
+c) stays where it is, since it's neutral
+d) moves only if it carries charge
+sol:
+The plates attract the opposite charge on the slab's surfaces near the edge. The same happens with the battery disconnected.
+?end
+
 === e4
 title: Magnetic forces and fields
 goal: Handle circular and helical paths, forces on currents, and fields of simple wires.
@@ -480,6 +561,10 @@ A wire comes in from far away, goes around a semicircle of radius $R$, and leave
 :::trap
 Check the sign of the charge last. Do the right-hand rule for a positive charge, then reverse the answer for an electron.
 :::
+
+### Also worth knowing
+
+- **Force between long parallel wires,** per metre: $\dfrac FL=\dfrac{\mu_0I_1I_2}{2\pi d}$. With three or more wires, add the forces as vectors.
 
 ?mc d2 A
 A proton and an alpha particle ($4m$, $2q$) with the **same kinetic energy** move at right angles to the same magnetic field. The ratio of their radii, proton to alpha, is
@@ -568,6 +653,17 @@ A semiconductor has perhaps a million times fewer carriers. They must drift far 
 check: 10/(8.5e28*1.6e-19*1e-4)*1e6 ~ 7.35
 ?end
 
+?mc d1 B
+Two long parallel wires 5.0 cm apart each carry 10 A. The force on each metre of wire is
+a) $4.0\times10^{-5}$ N
+b) $4.0\times10^{-4}$ N
+c) $2.5\times10^{-3}$ N
+d) $4.0\times10^{-2}$ N
+sol:
+$\dfrac{\mu_0I_1I_2}{2\pi d}=\dfrac{2\times10^{-7}(100)}{0.050}=4.0\times10^{-4}$ N.
+check: 2e-7*100/0.05 ~ 4e-4
+?end
+
 === e5
 title: Electromagnetic induction
 goal: Turn a changing flux into an emf, a current, a force and an energy balance.
@@ -626,6 +722,12 @@ A magnet dropped down a copper pipe falls slowly, because the currents induced a
 :::trap
 A loop moving entirely within a **uniform** field has constant flux, so no current flows. Current appears only while the loop enters, leaves, rotates or changes shape, or while the field changes.
 :::
+
+### Also worth knowing
+
+- **Coupled coils:** the current in one coil makes flux in the other, so $\mathcal E_2=-M\dfrac{dI_1}{dt}$. A **steady** current in the first coil induces nothing in the second.
+- **Transformer:** $\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}$ and, if ideal, $V_1I_1=V_2I_2$. It works only with changing current.
+- A changing magnetic field creates an electric field that runs in **circles** around it, even where there's no wire.
 
 ?mc d2 C
 A bar magnet falls through a horizontal copper ring. Its acceleration is
@@ -721,3 +823,25 @@ $$|\Delta v|=\frac{B^2L^3}{mR}=\frac{0.25(1.0\times10^{-3})}{0.050(0.020)}=0.25\
 So it ends at 1.75 m/s and then moves at constant speed, because the flux no longer changes. On leaving the field it would lose another 0.25 m/s.
 check: 2-0.25*1e-3/(0.05*0.02) ~ 1.75
 ?end
+
+?mc d1 D
+Two coils sit side by side. A large, **steady** current flows in the first. The current induced in the second is
+a) large and steady
+b) small and steady
+c) alternating
+d) zero
+sol:
+Only a changing flux induces an emf. Switching the first coil on or off would give a brief pulse.
+?end
+
+?mc d1 A
+An ideal transformer turns 120 V into 12 V. The 12 V side delivers 5.0 A. The current on the 120 V side is
+a) 0.50 A
+b) 5.0 A
+c) 50 A
+d) 10 A
+sol:
+Power in equals power out: $120I=12(5.0)$.
+check: 60/120 ~ 0.5
+?end
+

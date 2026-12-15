@@ -58,6 +58,13 @@ So $c=-\tfrac12$, $a=\tfrac12$, $b=\tfrac32$ and $T\sim\sqrt{\dfrac{\rho R^3}\ga
 Small-angle and first-order approximations save time, but check the size. $\sin\theta\approx\theta$ is within 1% up to about 14°.
 :::
 
+### Also worth knowing
+
+- **Height of the noon Sun** above the horizon: $90^\circ-\text{latitude}$ at the equinoxes, and $23.4^\circ$ more or less at the summer and winter solstices. Power on flat ground goes as the **sine** of that height.
+- **Density from a crystal:** $\rho=\dfrac{(\text{atoms per cell})\,M}{N_A\,a^3}$. Count a corner atom as 1/8, an edge atom as 1/4 and a face atom as 1/2.
+- **Scaling laws combine.** If a star's power goes as $M^{3.5}$ and its fuel as $M$, its lifetime goes as $M^{-2.5}$.
+- Filling a balloon at a constant rate, $R^3\propto t$, so the radius grows quickly at first and then slowly.
+
 ?mc d2 B
 Short ripples on deep water are controlled by surface tension $\gamma$ (N/m), density $\rho$ and wavelength $\lambda$. Which expression could be their speed?
 a) $\sqrt{\gamma\lambda/\rho}$
@@ -141,6 +148,28 @@ $\dfrac{6.0\times10^{14}\text{ Wh}}{8766\text{ h}}=6.8\times10^{10}$ W. Each squ
 check: 600e12/8766/30/1e6 ~ 2282
 ?end
 
+?mc d2 B
+At latitude 50° N, the height of the noon Sun above the horizon on the winter solstice is about
+a) 7°
+b) 17°
+c) 40°
+d) 63°
+sol:
+$90-50-23.4=16.6^\circ$. Flat ground gets only $\sin16.6^\circ=29\%$ of full sunlight.
+check: 90-50-23.4 ~ 16.6
+?end
+
+?mc d2 D
+A star's power output grows as $M^{3.5}$ and its fuel as $M$. A star four times as massive as the Sun lives
+a) 4 times as long
+b) 1/4 as long
+c) 1/8 as long
+d) 1/32 as long
+sol:
+Lifetime $\propto M/M^{3.5}=M^{-2.5}$, and $4^{-2.5}=1/32$.
+check: 4**2.5 ~ 32
+?end
+
 === s2
 title: Graphs, data and uncertainty
 goal: Turn a table or graph into a straight line, read constants from it, and say how sure you are.
@@ -199,6 +228,12 @@ You don't need to know when the ball was released.
 :::trap
 A graph of $\ln N$ has no unit on its vertical axis, but its slope does: 1/time. Leaving it off loses an easy mark.
 :::
+
+### Also worth knowing
+
+- **Wheels on video:** a wheel with $N$ identical spokes looks still if it turns a whole number of $1/N$ turns between frames. Slightly less than that and it seems to turn backward.
+- **Speed from a video** is (distance on the scale) × (frames per second) ÷ (number of frames).
+- The area under part of a spectrum is the power in that range of wavelengths. A lamp's efficiency is the visible area over the total.
 
 ?mc d1 B
 On a graph of $\log y$ against $\log x$, the points lie on a straight line of slope 1.5. Then
@@ -264,6 +299,17 @@ Slope: $\dfrac{1.65-0.40}{3.0\times10^{14}}=4.17\times10^{-15}$ V·s, so $h=1.6\
 $W/e=4.17\times10^{-15}(5.5\times10^{14})-0.40=1.9$ V, so $W=1.9$ eV.
 check: 1.25/3e14*1.6e-19*1e34 ~ 6.67
 check: 1.25/3e14*5.5e14-0.4 ~ 1.89
+?end
+
+?mc d2 A
+A wheel with 8 identical spokes is filmed at 24 frames per second and looks still. The slowest speed at which it could be turning is
+a) 3 turns per second
+b) 8 turns per second
+c) 24 turns per second
+d) 192 turns per second
+sol:
+It looks the same after 1/8 of a turn. One eighth per frame is $24/8=3$ turns per second.
+check: 24/8 ~ 3
 ?end
 
 === s3

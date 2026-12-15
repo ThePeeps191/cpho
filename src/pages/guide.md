@@ -32,16 +32,31 @@ Students who do well, miss camp and aren't graduating may be invited to an onlin
 - **Go by mastery, not dates.** A lesson is passed with four checks and two written problems right. Move on early if you can.
 - **After a miss,** close the solution and write your own version. Reading a solution feels like learning and mostly isn't.
 
+## What to practise on
+
+| Material | When |
+|---|---|
+| Checks and written problems in each lesson | While you learn the topic |
+| Real CAP questions from 2012 to 2016, listed at the end of each lesson | After the written problems, or when a topic is weak |
+| CAP 2017 and 2018 | Mixed practice in March |
+| CAP 2019 | Baseline, this week |
+| CAP 2022 and 2023 | Checkpoints in early March |
+| CAP 2024, 2025 and 2026 | Full timed papers. Don't look at them before then |
+| F=ma 2024 | Checkpoint after CCC |
+
+Solutions before 2024 need a password from UBC. If you haven't heard back in a week, email again, and ask your teacher or provincial coordinator if that doesn't work.
+
 ## If you fall behind
 
 - Missed one session: skip it, or make it up next week. Never make up more than one extra a week.
 - Missed a whole week: do the checks for that week's lessons. Only study the ones you fail.
+- Ahead, or have spare time in the winter break: do the week's extras, which are listed under each week in the plan.
 - Short on time in March: protect the Saturday papers and the marking. Drop the mixed drills first.
 - If you can't do every lesson, take them in this order: fields and circuits, waves and optics, photons and atoms, gases and processes, fluids, magnetism and induction, relativity, then rotation.
 
 ## The time plan
 
-The lessons follow what CAP has asked. Across 12 past papers, mechanics made up about 30% of the multiple choice, electricity and magnetism 21%, waves and optics 15%, heat and gases 10%, modern physics 8%, fluids 7%, and rotation 3%. Rotation counts for more in the long problems. Mechanics gets few new lessons because it's mostly Physics 20, but it shows up in the warm-ups of most weeks.
+The lessons follow what CAP has asked. Across 12 past papers, mechanics made up about %%m%% of the multiple choice, electricity and magnetism %%e%%, waves and optics %%w%%, heat and gases %%t%%, modern physics %%q%%, fluids %%f%%, and rotation %%r%%. Rotation counts for more in the long problems. Mechanics gets few new lessons because it's mostly Physics 20, but it shows up in the warm-ups of most weeks.
 
 <h2 id="sync-setup">Use it on more than one computer</h2>
 

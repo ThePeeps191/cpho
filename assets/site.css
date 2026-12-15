@@ -179,6 +179,9 @@ td.num,th.num{text-align:right}
 .reveal{background:var(--soft);border-radius:6px;padding:.9rem 1.15rem .35rem;margin:.8rem 0}
 .reveal>b:first-child{font-family:var(--ui)}
 .ui{font-family:var(--ui)}
+.reals{border-top:1px solid var(--line)}.reals>div{display:grid;grid-template-columns:6rem 1fr;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}.reals span{display:flex;flex-wrap:wrap;gap:.35rem}
+.more{margin-top:2rem}.more>summary{cursor:pointer;font-weight:600;font-size:1.1rem}
+.extra{border-top:1px solid var(--line);padding-top:.8rem;margin:0}
 
 /* drill and papers */
 .bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin:1rem 0}

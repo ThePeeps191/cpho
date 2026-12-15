@@ -25,8 +25,10 @@
     if (eq(a, b)) return a === undefined ? b : a;
     if (eq(b, o)) return a;
     if (eq(a, o)) return b;
-    if (empty(a)) return b; // deleted on one side, changed on the other: keep the change
-    if (empty(b)) return a;
+    if (!(Array.isArray(a) && Array.isArray(b)) && !(isO(a) && isO(b))) { // deleted on one side, changed on the other: keep the change
+      if (empty(a)) return b;
+      if (empty(b)) return a;
+    }
     if (Array.isArray(a) && Array.isArray(b)) {
       const was = Array.isArray(o) ? o : [];
       if (key === 'steps' || key === 'flag') return [...new Set([...a, ...b])].filter(x => !was.includes(x) || (a.includes(x) && b.includes(x)));
