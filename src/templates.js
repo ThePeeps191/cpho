@@ -12,8 +12,8 @@ function shell({ title, at, kind, body, depth = 0, id = '', scripts = '' }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="Study plan, lessons and problems for the CAP High School Prize Exam and the Canadian Physics Olympiad camp.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c1a3d'/%3E%3Ccircle cx='6' cy='16' r='3' fill='%23f3b200'/%3E%3Ccircle cx='13' cy='16' r='3' fill='%23f3b200'/%3E%3Ccircle cx='25' cy='16' r='3' fill='%23f3b200'/%3E%3C/svg%3E">
-<script>try{var s=JSON.parse(localStorage.getItem('cpho.v1')||'{}'),t=s.set&&s.set.theme;document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ccircle cx='6' cy='16' r='3' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='16' r='3' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='16' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
+<script>try{var s=JSON.parse(localStorage.getItem('cpho.v1')||'{}'),t=s.set&&s.set.theme;document.documentElement.dataset.theme=t||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="stylesheet" href="${b}assets/katex.css">
 <link rel="stylesheet" href="${b}assets/site.css">
 </head>
@@ -21,7 +21,7 @@ function shell({ title, at, kind, body, depth = 0, id = '', scripts = '' }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="${b}index.html">CPhO training log</a>
 <nav aria-label="Main">${NAV.map(([f, t]) => `<a href="${b}${f}.html"${f === at ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-<div class="clock" id="clock" role="timer"><span>0:00</span><button data-pause>Pause</button><button data-stop aria-label="Stop the timer">Stop</button></div><button id="theme">Dark mode</button></div></header>
+<div class="clock" id="clock" role="timer"><span>0:00</span><button data-pause>Pause</button><button data-stop aria-label="Stop the timer">Stop</button></div><button id="theme" type="button">Dark mode</button></div></header>
 <main id="main"><div class="wrap">${body}</div></main>
 <footer><div class="wrap">Original lessons and problems. Past papers belong to their publishers and are linked, not copied. Not affiliated with CAP, UBC or AAPT.</div></footer>
 <script src="${b}assets/data.js"></script>${scripts.replace(/\{b\}/g, b)}

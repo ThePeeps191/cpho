@@ -102,7 +102,9 @@ const site = { plan: planOut, units, mapped,
 out('assets/data.js', js('SITE', site) + js('SITE_INDEX', papers.index));
 out('assets/bank.js', js('BANK', lessons.flatMap(l => l.probs.filter(p => p.kind === 'mc').map(p => ({ id: p.id, t: l.id, d: p.d, q: p.q, o: p.opts, a: p.a, s: p.sol })))));
 const ctx = { lessons, longs, papers, plan: planOut, units, mapped, freq, byId, block, inline };
-for (const [name, html] of Object.entries(tpl.pages(ctx))) out(name, html);
+// A version tag makes browsers fetch new styles and scripts after each change.
+const tag = require('crypto').createHash('sha1').update(['site.css', 'app.js'].map(f => fs.readFileSync(path.join(src, 'assets', f))).join('') + JSON.stringify(site)).digest('hex').slice(0, 8);
+for (const [name, html] of Object.entries(tpl.pages(ctx))) out(name, html.replace(/(assets\/[\w]+\.(?:css|js))"/g, `$1?v=${tag}"`));
 fs.cpSync(path.join(src, 'assets'), path.join(root, 'assets'), { recursive: true });
 const nm = path.join(root, 'node_modules');
 fs.mkdirSync(path.join(root, 'assets/fonts'), { recursive: true });
