@@ -179,6 +179,10 @@ td.num,th.num{text-align:right}
 .reveal{background:var(--soft);border-radius:6px;padding:.9rem 1.15rem .35rem;margin:.8rem 0}
 .reveal>b:first-child{font-family:var(--ui)}
 .ui{font-family:var(--ui)}
+.review details{border-bottom:1px solid var(--line);padding:.55rem 0}.review summary{cursor:pointer;font-family:var(--ui)}.review summary b{display:inline-block;min-width:1.8rem}.review .missed summary{color:var(--wrong)}.review details p{margin:.5rem 0 .2rem}
+.realpick{margin-top:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:10px}.realpick .ls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}.realpick details{font-family:var(--body,inherit)}
+.ltr.at{outline:2px solid var(--accent);outline-offset:2px}
+.kn{margin-top:.3rem}.kn summary{cursor:pointer;font-size:.92rem}.kn p{margin:.3rem 0 0}
 .reals{border-top:1px solid var(--line)}.reals>div{display:grid;grid-template-columns:6rem 1fr;align-items:center;padding:.45rem 0;border-bottom:1px solid var(--line)}.reals span{display:flex;flex-wrap:wrap;gap:.35rem}
 .more{margin-top:2rem}.more>summary{cursor:pointer;font-weight:600;font-size:1.1rem}
 .extra{border-top:1px solid var(--line);padding-top:.8rem;margin:0}

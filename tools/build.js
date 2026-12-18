@@ -5,6 +5,11 @@ const katex = require('katex'), MD = require('markdown-it');
 const root = path.join(__dirname, '..'), src = path.join(root, 'src');
 const figure = require('../src/figures.js'), plan = require('../src/data/plan.js'), papers = require('../src/data/papers.js');
 const map = JSON.parse(fs.readFileSync(path.join(src, 'data/papermap.json')));
+// Official F=ma keys. They ship lightly scrambled, so opening the page source doesn't spoil a paper.
+const fmakeys = JSON.parse(fs.readFileSync(path.join(src, 'data/fmakeys.json')));
+const scramble = k => [...k].map((c, i) => String.fromCharCode(65 + (c.charCodeAt(0) - 65 + 7 * i + 3) % 26)).join('');
+// CAP papers that have an unofficial key in the separate key file (not in this repository).
+const capKeyed = [2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025].map(y => 'cap' + y);
 const tpl = require('../src/templates.js');
 const md = new MD({ html: true, typographer: true }).disable('replacements');
 const fail = m => { throw new Error(m); };
@@ -103,6 +108,7 @@ for (const d of ['lessons', 'assets']) fs.rmSync(path.join(root, d), { recursive
 const site = { plan: planOut, units, mapped,
   lessons: lessons.map(l => ({ id: l.id, title: l.title, unit: l.unit, freq: l.freq, mc: l.probs.filter(p => p.kind === 'mc' && !p.more).map(p => p.id), more: l.probs.filter(p => p.more).map(p => p.id), fr: l.probs.filter(p => p.kind === 'fr').map(p => p.id) })),
   longs: longs.map(l => ({ id: l.id, title: l.title, time: +l.time, topics: l.topics.split(' ') })),
+  fk: Object.fromEntries(Object.entries(fmakeys).map(([id, v]) => [id, { ...v, k: scramble(v.k) }])), capKeyed,
   papers: { cap: papers.cap, fma: papers.fma }, map: Object.fromEntries(Object.entries(map).map(([y, m]) => ['cap' + y, { mc: m.mc.split(' '), long: m.long }])) };
 out('assets/data.js', js('SITE', site) + js('SITE_INDEX', papers.index));
 out('assets/bank.js', js('BANK', lessons.flatMap(l => l.probs.filter(p => p.kind === 'mc').map(p => ({ id: p.id, t: l.id, d: p.d, q: p.q, o: p.opts, a: p.a, s: p.sol })))));

@@ -7,8 +7,8 @@
 <meta name="description" content="Study plan, lessons and problems for the CAP High School Prize Exam and the Canadian Physics Olympiad camp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ccircle cx='6' cy='16' r='3' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='16' r='3' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='16' r='3' fill='%23ffffff'/%3E%3C/svg%3E">
 <script>try{var s=JSON.parse(localStorage.getItem('cpho.v1')||'{}'),t=s.set&&s.set.theme;document.documentElement.dataset.theme=t||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
-<link rel="stylesheet" href="assets/katex.css?v=787d16a2">
-<link rel="stylesheet" href="assets/site.css?v=787d16a2">
+<link rel="stylesheet" href="assets/katex.css?v=3757b560">
+<link rel="stylesheet" href="assets/site.css?v=3757b560">
 </head>
 <body data-page="guide" data-base="" data-id="">
 <a class="skip" href="#main">Skip to content</a>
@@ -23,7 +23,7 @@
 <li><strong>At camp,</strong> theory and lab exams choose five students for the International Physics Olympiad in July.</li>
 </ol>
 <p>You need to be a Canadian citizen or permanent resident, in full-time high school or CÉGEP, and free for the whole IPhO. Invitations go out about two weeks after the exam.</p>
-<p>Each province marks the multiple choice first. Papers go on to national marking if they’re among the province’s ten best or score above a cutoff on the multiple choice. No cutoff for camp is published. The targets on this site (20 or more on the multiple choice and two long problems nearly complete) are estimates.</p>
+<p>Until 2025, each province marked the multiple choice first and sent its best papers on to national marking. From 2026, software marks the multiple choice, and teachers scan and send every booklet that has a long answer in it. No cutoff for camp is published. The targets on this site (20 or more on the multiple choice and two long problems nearly complete) are estimates.</p>
 <p>Students who do well, miss camp and aren’t graduating may be invited to an online Junior Physics Olympiad camp. It first ran in August 2025.</p>
 <h2>Registering</h2>
 <ul>
@@ -31,6 +31,15 @@
 <li><strong>Ask before winter break.</strong> No 2027 deadline was posted when this was written in December 2026. In 2026, Saskatchewan’s was March 23.</li>
 <li><strong>If your school won’t run it,</strong> ask the coordinator about another place to write. The University of Toronto has let students write there.</li>
 <li>Check <a href="https://cap.ca/programs/recognitions/high-school-students/cegep-prize-exam/cap-hs-prize-exam/">CAP’s exam page</a> in January for the real date, then set it below.</li>
+</ul>
+<h2>On exam day</h2>
+<p>The 2026 exam changed how papers are handled, and 2027 will probably work the same way.</p>
+<ul>
+<li><strong>Fill each answer square completely.</strong> Software reads the multiple choice, and it can miss a square that isn’t filled in properly.</li>
+<li><strong>Always write something for at least one long problem.</strong> Teachers only scan and send booklets that have a long answer in them.</li>
+<li><strong>Write long answers only in the space for them</strong> in the booklet. Work anywhere else isn’t marked.</li>
+<li><strong>Every page carries your booklet’s number,</strong> so keep the booklet together.</li>
+<li>Bring a calculator that isn’t programmable.</li>
 </ul>
 <h2>A one-hour session</h2>
 <table>
@@ -104,6 +113,16 @@
 </tbody>
 </table>
 <p>Solutions before 2024 need a password from UBC. If you haven’t heard back in a week, email again, and ask your teacher or provincial coordinator if that doesn’t work.</p>
+<h2 id="keys">Answer keys</h2>
+<p>The answer sheet on each paper marks itself when the paper has a key, logs your misses and shows which lessons they came from.</p>
+<ul>
+<li><strong>F=ma:</strong> all 24 papers use AAPT’s official keys, which are built into the site.</li>
+<li><strong>CAP 2012 to 2019 and 2022 to 2025:</strong> unofficial keys, in a file you add below. Each paper was solved separately two or three times by AI, and every question where the answers differed was checked again against the paper. Where a question has two defensible answers, or none, the key accepts each of them and says why. A wrong letter is still possible: if an official solution disagrees, tap its letter on the marking screen to fix it for that paper.</li>
+<li><strong>CAP 2026 and papers before 2012</strong> have no key. Mark them by hand from the official solutions.</li>
+<li><strong>Long problems</strong> can’t be marked automatically, because the marks depend on your working. Mark them yourself with the official scheme. For a second opinion, photograph your work and ask Claude to mark it against the scheme.</li>
+</ul>
+<p>The CAP keys stay out of this public site, because CAP keeps its older solutions behind a password. Add the file once on each computer, or once in total if sync is on.</p>
+<div id="keybox" class="sheet ui"></div>
 <h2>If you fall behind</h2>
 <ul>
 <li>Missed one session: skip it, or make it up next week. Never make up more than one extra a week.</li>
@@ -135,8 +154,8 @@
 <p>You can also save your progress as a file, as a backup or to move it by hand. The file never contains your sync token.</p>
 <p class="row ui"><button class="btn" id="export">Export progress</button> <label class="btn">Import progress<input type="file" id="import" accept="application/json,.json" class="sr"></label> <button class="btn no" id="reset">Delete all progress</button></p></article></div></main>
 <footer><div class="wrap">Original lessons and problems. Past papers belong to their publishers and are linked, not copied. Not affiliated with CAP, UBC or AAPT.</div></footer>
-<script src="assets/data.js?v=787d16a2"></script>
-<script src="assets/app.js?v=787d16a2"></script>
-<script src="assets/sync.js?v=787d16a2"></script>
+<script src="assets/data.js?v=3757b560"></script>
+<script src="assets/app.js?v=3757b560"></script>
+<script src="assets/sync.js?v=3757b560"></script>
 </body>
 </html>

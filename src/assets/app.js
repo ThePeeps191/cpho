@@ -59,6 +59,19 @@ function record(id, ok) {
   const r = S.p[id] ||= { n: 0 }; r.n++; r.ok = ok; r.d = today(); if (ok) r.ever = true; else miss(id);
   save();
 }
+/* ---------- answer keys ----------
+   F=ma keys are AAPT's official ones and ship with the site, lightly scrambled so the source doesn't spoil them.
+   CAP keys are unofficial and come from a file the person adds on the Guide page (S.keys), so they never go on the public site. */
+const LET = 'ABCDEF';
+function keyOf(id) {
+  const f = SITE.fk && SITE.fk[id];
+  if (f) return { k: [...f.k].map((c, i) => ((c.charCodeAt(0) - 65 - 7 * i - 3) % 26 + 52) % 26), o: Array(f.k.length).fill(5), why: [], unsure: f.u || [], alt: f.alt || {}, official: true };
+  const c = S.keys && S.keys[id];
+  if (!c || !c.k) return null;
+  return { k: [...c.k].map(x => LET.indexOf(x)), o: [...(c.o || '')].map(Number), why: c.w || [], unsure: c.u || [], alt: c.alt || {}, official: false };
+}
+const keyable = p => (SITE.capKeyed || []).includes(p.id);
+const accepts = (K, i, a) => a != null && (K.k[i] === a || (K.alt[i + 1] || '').includes(LET[a]));
 const dueNow = () => S.m.filter(m => !m.gone && m.due <= today());
 function status(l) {
   const got = k => k.filter(i => S.p[i] && S.p[i].ok).length, mc = got(l.mc), fr = got(l.fr);
@@ -201,8 +214,26 @@ P.lesson = () => {
       if (b.dataset.self) { const ok = b.dataset.self === '1'; record(p.id, ok); const m = $('.say', p); m.hidden = false; m.className = 'say ' + (ok ? 'right' : 'wrong'); m.textContent = ok ? 'Marked as solved.' : 'Added to your mistakes. It will come back in a week.'; draw(p); rail(); }
     });
   });
+  const pick = $('#realpick');
   $$('[data-real]').forEach(b => {
-    const id = b.dataset.real, paint = () => { const r = S.p[id]; b.classList.toggle('right', !!r && r.ok); b.classList.toggle('wrong', !!r && !r.ok); b.title = r ? (r.ok ? 'Right' : 'Missed') : 'Not tried'; };
+    const id = b.dataset.real, [, pid, kind, n] = id.match(/^(\w+)-(q|b)(\d+)$/), K = kind === 'q' && keyOf(pid);
+    if (K && pick) {
+      const paint = () => { const r = S.p[id]; b.classList.toggle('right', !!r && r.ok); b.classList.toggle('wrong', !!r && !r.ok); b.title = r ? (r.ok ? 'Right' : 'Missed') : 'Not tried'; };
+      b.onclick = () => {
+        const i = n - 1, open = pick.dataset.for === id && !pick.hidden;
+        $$('[data-real]').forEach(x => x.classList.remove('at')); if (open) { pick.hidden = true; return; } b.classList.add('at');
+        pick.dataset.for = id; pick.hidden = false;
+        pick.innerHTML = `<p><b>${pid.slice(3)}, question ${n}.</b> Work it out from the paper, then choose your answer.</p><div class="ls">${Array.from({ length: Math.max(K.o[i] || 6, K.k[i] + 1) }, (_, j) => `<button class="ltr" data-pickj="${j}" aria-label="${LET[j]}">${LET[j]}</button>`).join('')}</div><div class="said" role="status"></div>`;
+        pick.onclick = e => {
+          const c = e.target.closest('[data-pickj]'); if (!c) return; const j = +c.dataset.pickj, ok = accepts(K, i, j);
+          record(id, ok); paint(); $$('[data-pickj]', pick).forEach(x => { x.disabled = true; if (+x.dataset.pickj === K.k[i]) x.classList.add('right'); }); if (!ok) c.classList.add('wrong');
+          $('.said', pick).innerHTML = `<p class="say ${ok ? 'right' : 'wrong'}">${ok ? 'Right.' : `The key says ${LET[K.k[i]]}. Added to your mistakes.`}${K.unsure.includes(+n) ? ' The key isn\'t sure about this one.' : ''}</p>${K.why[i] ? `<details><summary>Why</summary><p>${esc(K.why[i])}</p></details>` : ''}`;
+          rail();
+        };
+      };
+      paint(); return;
+    }
+    const paint = () => { const r = S.p[id]; b.classList.toggle('right', !!r && r.ok); b.classList.toggle('wrong', !!r && !r.ok); b.title = r ? (r.ok ? 'Right' : 'Missed') : 'Not tried'; };
     b.onclick = () => { // blank, right, missed, blank
       const r = S.p[id]; if (!r) record(id, true); else if (r.ok) record(id, false); else { delete S.p[id]; S.m = S.m.filter(m => m.ref !== id); save(); } paint();
     }; paint();
@@ -265,6 +296,7 @@ P.paper = () => {
   const cap = p.kind === 'cap', mode = cap ? params.get('mode') || 'full' : 'mc', map = SITE.map[p.id], part = (params.get('q') || '').match(/^(\d+)-(\d+)$/), rows = Array.from({ length: 25 }, (_, i) => i).filter(i => !part || (i + 1 >= +part[1] && i + 1 <= +part[2]));
   const r = S.papers[p.id] ||= { ans: Array(25).fill(null), flag: [], key: Array(25).fill(null), long: [null, null, null] }; let marking = rows.some(i => r.key[i] != null);
   const strict = !cap || !!map || p.year > 2011; // papers before 2012 don't all have 25 questions
+  const K = keyOf(p.id), nopt = i => Math.max((K && K.o[i]) || (cap ? 6 : 5), K && K.k[i] >= 0 ? K.k[i] + 1 : 0);
   const time = part ? (params.get('min') ? +params.get('min') : rows.length * 3) : mode === 'mc' ? 75 : mode === 'long' ? 66 : 180; document.title = p.name;
   const solText = p.sol ? `<a class="btn" href="${p.sol}" target="_blank" rel="noopener">Open the solutions</a>` : `<a class="btn" href="${SITE_INDEX}" target="_blank" rel="noopener">Find the solutions on UBC's page</a>`;
   const draw = () => {
@@ -276,31 +308,51 @@ P.paper = () => {
     <p>${part ? `${rows.length} questions in ${time} minutes, mixed topics.` : mode === 'mc' ? `25 questions in 75 minutes.${cap ? ' Ignore Section B for now.' : ' Calculators are fine. Mechanics only.'}` : mode === 'long' ? 'Choose two of the three long problems, 33 minutes each. Write them out as if they were being marked.' : 'Three hours for everything. About 65 minutes on the multiple choice, 33 on each long problem, and the rest to check.'}</p>
     <div class="row"><a class="btn main" href="${p.exam || SITE_INDEX}" target="_blank" rel="noopener">${p.exam ? 'Open the paper' : "Find the paper on UBC's page"}</a><button class="btn" data-clock>Start ${mins(time)} timer</button>${cap ? `<span class="muted">Show: ${['mc', 'long', 'full'].filter(m => m !== mode).map(m => `<a href="paper.html?id=${p.id}&amp;mode=${m}">${{ mc: 'multiple choice only', long: 'long problems only', full: 'full paper' }[m]}</a>`).join(', ')}</span>` : ''}</div>
     ${strict ? '' : '<div class="note"><p>Papers this old don\'t all have 25 questions. Leave the extra rows blank.</p></div>'}${p.id === 'cap2026' ? '<div class="note"><p>The 2026 paper is on UBC\'s page, in one file with its solutions. Stop scrolling before the solutions start.</p></div>' : ''}
-    <div class="stack" style="margin-top:1.5rem">${showMC ? `<section class="sheet"><div class="bar"><h2>${marking ? 'Marking' : 'Answer sheet'}</h2><span class="muted">${marking ? `${rows.filter(i => r.key[i] != null).length} of ${rows.length} marked` : `${rows.filter(i => r.ans[i] != null).length} of ${rows.length} answered`}</span></div><p class="muted">${marking ? 'Choose the <b>official</b> answer for each question. Your own answer has a thick ring.' : 'Wrong answers cost nothing, so fill in every row. Use the ? for guesses.'}</p>
-      <div class="sheetgrid">${rows.map(i => [r.ans[i], i]).map(([a, i]) => `<div class="q"><b>${i + 1}</b><div class="ls">${[0, 1, 2, 3, 4].map(j => { const k = r.key[i]; let c = ''; if (marking) { if (a === j) c += ' mine'; if (k === j) c += k === a ? ' right' : ' sel'; else if (k != null && a === j) c += ' wrong'; } else if (a === j) c = ' sel'; return `<button class="ltr${c}" data-q="${i}" data-j="${j}" aria-pressed="${marking ? k === j : a === j}" aria-label="Question ${i + 1}, ${'ABCDE'[j]}">${'ABCDE'[j]}</button>`; }).join('')}<button class="ltr flag${r.flag.includes(i) ? ' sel' : ''}" data-flag="${i}" aria-label="Question ${i + 1} was a guess" aria-pressed="${r.flag.includes(i)}">?</button></div></div>`).join('')}</div>
+    <div class="stack" style="margin-top:1.5rem">${showMC ? `<section class="sheet"><div class="bar"><h2>${marking ? 'Marking' : 'Answer sheet'}</h2><span class="muted">${marking ? `${rows.filter(i => r.key[i] != null).length} of ${rows.length} marked` : `${rows.filter(i => r.ans[i] != null).length} of ${rows.length} answered`}</span></div><p class="muted">${marking ? (K ? (K.official ? 'Marked with the official key. Your own answer has a thick ring.' : 'Marked with the unofficial key. Your own answer has a thick ring. If an official solution disagrees, tap its letter to change the key for this paper.') : 'Choose the <b>official</b> answer for each question. Your own answer has a thick ring.') : `Wrong answers cost nothing, so fill in every row. Use the ? for guesses.${K ? ' It marks itself when you finish.' : cap && keyable(p) ? ' <a href="guide.html#keys">Add the answer key file</a> and it will mark itself.' : ''}`}</p>
+      <div class="sheetgrid">${rows.map(i => [r.ans[i], i]).map(([a, i]) => `<div class="q"><b>${i + 1}</b><div class="ls">${Array.from({ length: nopt(i) }, (_, j) => j).map(j => { const k = r.key[i]; let c = ''; if (marking) { if (a === j) c += ' mine'; if (k === j) c += k === a ? ' right' : ' sel'; else if (k != null && a === j) c += ' wrong'; } else if (a === j) c = ' sel'; return `<button class="ltr${c}" data-q="${i}" data-j="${j}" aria-pressed="${marking ? k === j : a === j}" aria-label="Question ${i + 1}, ${LET[j]}">${LET[j]}</button>`; }).join('')}<button class="ltr flag${r.flag.includes(i) ? ' sel' : ''}" data-flag="${i}" aria-label="Question ${i + 1} was a guess" aria-pressed="${r.flag.includes(i)}">?</button></div></div>`).join('')}</div>
       <div class="row">${marking ? `<button class="btn" data-mark="0">Back to my answers</button>${solText}` : '<button class="btn main" data-mark="1">I\'m finished, mark it</button>'}</div></section>` : ''}
     ${mode !== 'mc' ? `<section class="sheet"><h2>Long problems</h2><p class="muted">Give yourself a mark out of 20 for each, after reading the official solution. Leave a problem blank if you didn't try it.</p><div class="row">${r.long.map((v, i) => `<label class="f">Problem ${i + 1}<input type="number" min="0" max="20" data-long="${i}" value="${v == null ? '' : v}" style="width:6rem"></label>`).join('')}${showMC ? '' : solText}</div></section>` : ''}
     ${(marking && known) || (mode === 'long' && lg.length) || (mode === 'full' && lg.length) ? `<section class="sheet"><h2>Result</h2><div class="row" style="gap:2.5rem;margin:.8rem 0">${showMC && known ? `<div><div class="big">${right} of ${of}</div>multiple choice${r.flag.length ? `, ${r.flag.filter(i => r.key[i] != null && r.key[i] === r.ans[i]).length} of ${r.flag.length} guesses right` : ''}</div>` : ''}${lg.length ? `<div><div class="big">${lt} of ${lg.length * 20}</div>long problems</div>` : ''}${ready && lg.length === 3 ? `<div><div class="big">${Math.round(right / of * 40 + lt)}%</div>weighted total</div>` : ''}</div>
       <div class="row"><button class="btn main" data-save ${showMC && mode !== 'full' && !ready ? 'disabled' : ''}>${r.saved ? 'Save again' : 'Save result and log misses'}</button>${r.saved ? `<span class="muted">Saved ${say(r.saved)}</span>` : showMC && !ready ? `<span class="muted">${strict || part ? `${rows.filter(i => r.key[i] == null).length} still to mark` : 'Mark every question first'}</span>` : ''}</div>
-      ${r.saved && bad.length && map ? `<h3 style="margin-top:1.4rem">Where the misses came from</h3><div class="scroll"><table><thead><tr><th>Lesson</th><th>Questions</th></tr></thead><tbody>${Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([t, q]) => `<tr><td><a href="lessons/${t}.html">${esc(L[t].title)}</a></td><td>${q.join(', ')}</td></tr>`).join('')}</tbody></table></div>` : ''}${r.saved && !map && bad.length ? `<p class="muted" style="margin-top:1rem">This paper has no topic map${cap ? '' : ', but every question on it is mechanics or rotation'}. Tag the misses yourself in <a href="mistakes.html">your mistakes</a>.</p>` : ''}</section>` : ''}</div>`;
+      ${review()}${r.saved && bad.length && map ? `<h3 style="margin-top:1.4rem">Where the misses came from</h3><div class="scroll"><table><thead><tr><th>Lesson</th><th>Questions</th></tr></thead><tbody>${Object.entries(by).sort((a, b) => b[1].length - a[1].length).map(([t, q]) => `<tr><td><a href="lessons/${t}.html">${esc(L[t].title)}</a></td><td>${q.join(', ')}</td></tr>`).join('')}</tbody></table></div>` : ''}${r.saved && !map && bad.length ? `<p class="muted" style="margin-top:1rem">This paper has no topic map${cap ? '' : ', but every question on it is mechanics or rotation'}. Tag the misses yourself in <a href="mistakes.html">your mistakes</a>.</p>` : ''}</section>` : ''}</div>`;
   };
+  function review() {
+    if (!K || !r.saved) return '';
+    const list = rows.filter(i => r.key[i] != null && (r.key[i] !== r.ans[i] || K.unsure.includes(i + 1)));
+    if (!list.length) return '';
+    return `<h3 style="margin-top:1.4rem">Review</h3><p class="muted">${K.official ? `Full solutions are in <a href="${p.sol}" target="_blank" rel="noopener">the official solutions</a>.` : 'These explanations come with the unofficial key. They are short on purpose: work each miss out yourself first.'}</p><div class="review">${list.map(i => { const ok = r.key[i] === r.ans[i], u = K.unsure.includes(i + 1), changed = r.key[i] !== K.k[i]; return `<details${ok ? '' : ' class="missed"'}><summary><b>${i + 1}</b> ${ok ? 'Right' : `You put ${r.ans[i] == null ? 'nothing' : LET[r.ans[i]]}, the key says ${LET[r.key[i]]}`}${u ? ' <span class="tag">key unsure</span>' : ''}</summary>${changed ? '<p class="muted">You changed the key for this question, so the note below may not match.</p>' : ''}${K.why[i] ? `<p>${esc(K.why[i])}</p>` : ''}${u ? '<p class="muted">The solvers didn\'t all agree on this one. Check it against the official solution before you count it.</p>' : ''}</details>`; }).join('')}</div>`;
+  }
+  function saveResult() {
+    if (r.key.some(x => x != null)) {
+      r.of = strict && !part ? 25 : r.key.filter(x => x != null).length; r.score = r.key.filter((k, i) => k != null && k === r.ans[i]).length;
+      r.key.forEach((k, i) => {
+        if (k == null) return; const ref = `${p.id}-q${i + 1}`, ok = k === r.ans[i], x = S.p[ref] ||= { n: 0 };
+        if (!r.saved || x.n === 0) x.n++; x.ok = ok; x.d = today(); if (ok) x.ever = true;
+        const open = S.m.find(m => m.ref === ref && !m.gone);
+        if (!ok && !open) miss(ref);
+        if (ok && open && open.d === today() && !open.stage) S.m = S.m.filter(m => m !== open); // a key correction made it right
+      });
+    }
+    r.long.forEach((v, i) => { const ref = `${p.id}-b${i + 1}`; if (v != null && v < 12 && !S.m.some(m => m.ref === ref && !m.gone)) miss(ref); });
+    r.saved = today(); save();
+  }
   draw();
   el.onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const y = scrollY;
     if (b.dataset.q) { const i = +b.dataset.q, j = +b.dataset.j, a = marking ? r.key : r.ans; a[i] = a[i] === j ? null : j; save(); draw(); const f = $(`[data-q="${i}"][data-j="${j}"]`); if (f) f.focus({ preventScroll: true }); scrollTo(0, y); }
     if (b.dataset.flag) { const i = +b.dataset.flag; r.flag = r.flag.includes(i) ? r.flag.filter(x => x !== i) : [...r.flag, i]; save(); draw(); scrollTo(0, y); }
-    if (b.dataset.mark) { marking = b.dataset.mark === '1'; if (marking) { const k = rows.filter(i => r.ans[i] == null).length; if (k && strict && !confirm(`${k} blank. Blanks always score zero, so guess first. Mark it anyway?`)) { marking = false; return; } if (S.timer && S.timer.label === p.name) S.timer = null; save(); tick(); } draw(); scrollTo(0, 0); }
+    if (b.dataset.mark) { marking = b.dataset.mark === '1'; if (marking) { const k = rows.filter(i => r.ans[i] == null).length; if (k && strict && !confirm(`${k} blank. Blanks always score zero, so guess first. Mark it anyway?`)) { marking = false; return; } if (S.timer && S.timer.label === p.name) S.timer = null; if (K) { rows.forEach(i => { if (r.key[i] == null && K.k[i] != null && K.k[i] >= 0) r.key[i] = accepts(K, i, r.ans[i]) ? r.ans[i] : K.k[i]; }); if (rows.every(i => r.key[i] != null)) saveResult(); } save(); tick(); } draw(); scrollTo(0, 0); }
     if (b.dataset.clock != null) startClock(time, p.name);
-    if (b.dataset.save != null) {
-      if (r.key.some(x => x != null)) { r.of = strict && !part ? 25 : r.key.filter(x => x != null).length; r.score = r.key.filter((k, i) => k != null && k === r.ans[i]).length; r.key.forEach((k, i) => { if (k != null && k !== r.ans[i]) miss(`${p.id}-q${i + 1}`); }); }
-      r.long.forEach((v, i) => { if (v != null && v < 12) miss(`${p.id}-b${i + 1}`); });
-      r.saved = today(); save(); draw(); scrollTo(0, y);
-    }
+    if (b.dataset.save != null) { saveResult(); draw(); scrollTo(0, y); }
   };
   el.addEventListener('change', e => { if (e.target.dataset.long) { const v = e.target.value; r.long[e.target.dataset.long] = v === '' ? null : Math.max(0, Math.min(20, +v)); save(); draw(); } });
 };
 
 /* mistakes */
+const keyNote = ref => {
+  const x = ref && ref.match(/^(\w+)-q(\d+)$/), K = x && keyOf(x[1]); if (!K) return '';
+  const i = x[2] - 1; return `<details class="kn"><summary class="muted">Answer${K.why[i] ? ' and why' : ''}</summary><p>The ${K.official ? 'official' : 'unofficial'} key says ${LET[K.k[i]]}.${K.unsure.includes(+x[2]) ? ' It isn\'t sure about this one.' : ''}${K.why[i] ? ' ' + esc(K.why[i]) : ''}</p></details>`;
+};
 P.mistakes = () => {
   const el = $('#app'), WHY = ["Didn't know the physics", "Didn't see the idea", 'Algebra or arithmetic', 'Misread the question', 'Ran out of time']; let show = 'due';
   const draw = () => {
@@ -309,7 +361,7 @@ P.mistakes = () => {
     el.innerHTML = `<h1>Mistakes</h1><p>Every miss lands here and comes back after 7 days, then after 21. Solve it twice from a blank page and it's cleared.</p>
     ${cnt.length ? `<p><b>Why you miss:</b> ${cnt.map(x => `${x[0].toLowerCase()} (${x[1]})`).join(', ')}.</p>` : ''}
     <div class="row" role="group" aria-label="Filter">${[['due', `Due now (${due.length})`], ['all', `All open (${act.length})`], ['gone', `Cleared (${gone.length})`]].map(([k, t]) => `<button class="btn small ${show === k ? 'main' : ''}" data-show="${k}" aria-pressed="${show === k}">${t}</button>`).join('')}</div>
-    <div class="sheet" style="margin-top:1rem">${list.length ? list.map(m => { const l = m.ref ? refLink(m.ref) : { t: 'Your note' }; return `<div class="mist" data-id="${esc(m.id)}"><div><b>${l.h ? `<a href="${l.h}">${esc(l.t)}</a>` : esc(l.t)}</b>${l.topic && !/^\w\d-/.test(m.ref) ? `<br><span class="muted">Lesson: <a href="lessons/${l.topic}.html">${esc(L[l.topic].title)}</a></span>` : ''}</div><span class="muted">${m.gone ? 'cleared' : m.due <= today() ? 'due now' : 'back ' + say(m.due)}${m.n > 1 ? `, missed ${m.n} times` : ''}</span><div class="row"><select data-why aria-label="Reason"><option value="">Why did you miss it?</option>${WHY.map(w => `<option ${m.why === w ? 'selected' : ''}>${w}</option>`).join('')}</select>${m.gone ? '' : '<button class="btn small ok" data-ok>Solved it this time</button><button class="btn small no" data-no>Missed it again</button>'}<button class="btn small" data-del>Delete</button></div><div class="row"><textarea data-note rows="1" aria-label="Note" placeholder="What would have made you see it?">${esc(m.note || '')}</textarea></div></div>`; }).join('') : `<p>${show === 'due' ? 'Nothing is due. Misses from lessons, drills and papers show up here by themselves.' : show === 'all' ? 'No open mistakes.' : 'Nothing cleared yet.'}</p>`}</div>
+    <div class="sheet" style="margin-top:1rem">${list.length ? list.map(m => { const l = m.ref ? refLink(m.ref) : { t: 'Your note' }; return `<div class="mist" data-id="${esc(m.id)}"><div><b>${l.h ? `<a href="${l.h}">${esc(l.t)}</a>` : esc(l.t)}</b>${l.topic && !/^\w\d-/.test(m.ref) ? `<br><span class="muted">Lesson: <a href="lessons/${l.topic}.html">${esc(L[l.topic].title)}</a></span>` : ''}${keyNote(m.ref)}</div><span class="muted">${m.gone ? 'cleared' : m.due <= today() ? 'due now' : 'back ' + say(m.due)}${m.n > 1 ? `, missed ${m.n} times` : ''}</span><div class="row"><select data-why aria-label="Reason"><option value="">Why did you miss it?</option>${WHY.map(w => `<option ${m.why === w ? 'selected' : ''}>${w}</option>`).join('')}</select>${m.gone ? '' : '<button class="btn small ok" data-ok>Solved it this time</button><button class="btn small no" data-no>Missed it again</button>'}<button class="btn small" data-del>Delete</button></div><div class="row"><textarea data-note rows="1" aria-label="Note" placeholder="What would have made you see it?">${esc(m.note || '')}</textarea></div></div>`; }).join('') : `<p>${show === 'due' ? 'Nothing is due. Misses from lessons, drills and papers show up here by themselves.' : show === 'all' ? 'No open mistakes.' : 'Nothing cleared yet.'}</p>`}</div>
     <form class="sheet" style="margin-top:1.5rem"><h2>Add your own</h2><p class="muted">For problems from books, class or other contests.</p><div class="row"><input name="t" required aria-label="Problem" placeholder="For example: Morin 5.12, tension at the top" style="flex:1 1 18rem"><button class="btn">Add it</button></div></form>`;
     $('form', el).onsubmit = e => { e.preventDefault(); S.m.unshift({ id: newId(), ref: null, note: e.target.t.value, why: '', n: 1, stage: 0, d: today(), due: plus(today(), 7), gone: false }); save(); show = 'all'; draw(); };
   };
@@ -326,10 +378,16 @@ P.mistakes = () => {
 };
 
 P.guide = () => {
+  const kb = $('#keybox');
+  const keyDraw = () => { if (!kb) return; const ids = Object.keys(S.keys || {}).sort(); kb.innerHTML = `<p>${ids.length ? `<span class="tag ok">Added</span> CAP keys for ${ids.length} papers: ${ids.map(x => x.slice(3)).join(', ')}.` : 'No CAP keys in this browser yet.'}</p><p class="row"><label class="btn ${ids.length ? '' : 'main'}">${ids.length ? 'Replace the key file' : 'Add the key file'}<input type="file" id="keyfile" accept="application/json,.json" class="sr"></label>${ids.length ? '<button class="btn small no" id="keydrop">Remove the keys</button>' : ''}</p>`;
+    $('#keyfile', kb).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || x.kind !== 'cpho-keys' || !x.papers) throw 0; S.keys = x.papers; save(); keyDraw(); } catch (err) { alert('That isn\'t the CPhO answer key file.'); } };
+    const d = $('#keydrop', kb); if (d) d.onclick = () => { if (confirm('Remove the CAP answer keys from this browser? Your marks stay.')) { S.keys = {}; save(); keyDraw(); } };
+  };
+  keyDraw();
   const d = $('#examdate'); d.value = exam();
   d.onchange = () => { if (!d.value) return; S.set.exam = d.value; save(); const n = Math.round(gap(EXAM0, d.value) / 7); $('#examsay').textContent = `Saved. ${n > 0 ? `The plan now has ${n} spare ${n === 1 ? 'week' : 'weeks'} in February.` : n < 0 ? `The plan is ${-n} ${n === -1 ? 'week' : 'weeks'} shorter, with the least important weeks removed.` : 'The plan fits this date as it is.'}`; };
   $('#export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `cpho-progress-${today()}.json`; a.click(); };
-  $('#import').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || !x.sess || !x.p) throw 0; if (!confirm('Replace the progress in this browser with the file?')) return; S = Object.assign(fresh(), x); save(); alert('Progress loaded.'); location.reload(); } catch (err) { alert('That file isn\'t a progress file from this site.'); } };
+  $('#import').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || !x.sess || !x.p) throw 0; if (!x.keys && S.keys) x.keys = S.keys; if (!confirm('Replace the progress in this browser with the file?')) return; S = Object.assign(fresh(), x); save(); alert('Progress loaded.'); location.reload(); } catch (err) { alert('That file isn\'t a progress file from this site.'); } };
   $('#reset').onclick = () => { if (confirm(localStorage.getItem('cpho.sync') ? 'Delete all progress on every synced computer? To clear only this one, use "Disconnect and erase this computer" instead.' : 'Delete all progress in this browser? Export it first if you might want it back.')) { S = fresh(); save(); location.reload(); } };
 };
 

@@ -8,7 +8,7 @@
 
 You need to be a Canadian citizen or permanent resident, in full-time high school or CÉGEP, and free for the whole IPhO. Invitations go out about two weeks after the exam.
 
-Each province marks the multiple choice first. Papers go on to national marking if they're among the province's ten best or score above a cutoff on the multiple choice. No cutoff for camp is published. The targets on this site (20 or more on the multiple choice and two long problems nearly complete) are estimates.
+Until 2025, each province marked the multiple choice first and sent its best papers on to national marking. From 2026, software marks the multiple choice, and teachers scan and send every booklet that has a long answer in it. No cutoff for camp is published. The targets on this site (20 or more on the multiple choice and two long problems nearly complete) are estimates.
 
 Students who do well, miss camp and aren't graduating may be invited to an online Junior Physics Olympiad camp. It first ran in August 2025.
 
@@ -18,6 +18,16 @@ Students who do well, miss camp and aren't graduating may be invited to an onlin
 - **Ask before winter break.** No 2027 deadline was posted when this was written in December 2026. In 2026, Saskatchewan's was March 23.
 - **If your school won't run it,** ask the coordinator about another place to write. The University of Toronto has let students write there.
 - Check [CAP's exam page](https://cap.ca/programs/recognitions/high-school-students/cegep-prize-exam/cap-hs-prize-exam/) in January for the real date, then set it below.
+
+## On exam day
+
+The 2026 exam changed how papers are handled, and 2027 will probably work the same way.
+
+- **Fill each answer square completely.** Software reads the multiple choice, and it can miss a square that isn't filled in properly.
+- **Always write something for at least one long problem.** Teachers only scan and send booklets that have a long answer in them.
+- **Write long answers only in the space for them** in the booklet. Work anywhere else isn't marked.
+- **Every page carries your booklet's number,** so keep the booklet together.
+- Bring a calculator that isn't programmable.
 
 ## A one-hour session
 
@@ -45,6 +55,19 @@ Students who do well, miss camp and aren't graduating may be invited to an onlin
 | F=ma 2024 | Checkpoint after CCC |
 
 Solutions before 2024 need a password from UBC. If you haven't heard back in a week, email again, and ask your teacher or provincial coordinator if that doesn't work.
+
+<h2 id="keys">Answer keys</h2>
+
+The answer sheet on each paper marks itself when the paper has a key, logs your misses and shows which lessons they came from.
+
+- **F=ma:** all 24 papers use AAPT's official keys, which are built into the site.
+- **CAP 2012 to 2019 and 2022 to 2025:** unofficial keys, in a file you add below. Each paper was solved separately two or three times by AI, and every question where the answers differed was checked again against the paper. Where a question has two defensible answers, or none, the key accepts each of them and says why. A wrong letter is still possible: if an official solution disagrees, tap its letter on the marking screen to fix it for that paper.
+- **CAP 2026 and papers before 2012** have no key. Mark them by hand from the official solutions.
+- **Long problems** can't be marked automatically, because the marks depend on your working. Mark them yourself with the official scheme. For a second opinion, photograph your work and ask Claude to mark it against the scheme.
+
+The CAP keys stay out of this public site, because CAP keeps its older solutions behind a password. Add the file once on each computer, or once in total if sync is on.
+
+<div id="keybox" class="sheet ui"></div>
 
 ## If you fall behind
 

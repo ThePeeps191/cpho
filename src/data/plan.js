@@ -14,12 +14,12 @@ module.exports = [
     sessions: [
       { id: '0a', title: 'Register, then sit the 2019 multiple choice', min: 90, steps: [
         [5, 'Ask your physics teacher to register you. The steps are in {page:guide}.'],
-        [5, 'Email capexam@physics.ubc.ca with "password" in the subject line. Solutions to papers before 2024 are locked.'],
+        [5, 'Add the answer key file under Answer keys in {page:guide}. Then email capexam@physics.ubc.ca with "password" in the subject line: official solutions to papers before 2024 are locked, and you\'ll want them for long problems.'],
         [75, 'Take {paper:cap2019:mc}. 25 questions, 75 minutes, no notes. Answer every one.'],
         [5, 'Don\'t look anything up yet. Circle the ones you guessed.']] },
       { id: '0b', title: 'Mark it and sort the misses', min: 60, steps: [
-        [20, 'Mark the paper in {paper:cap2019:mc} once you have the solutions. Password not here yet? Rework your guesses without a clock and mark it when it comes.'],
-        [25, 'For each miss, read the solution, then close it and write your own. Log the reason in {page:mistakes}.'],
+        [20, 'First rework the questions you guessed, without a clock. Then press "I\'m finished" on {paper:cap2019:mc}, and it marks itself.'],
+        [25, 'For each miss, read its note under Review, then close it and write out your own solution. Log the reason in {page:mistakes}.'],
         [15, 'Read {s3} so you know how the exam is scored, and try {s3-1}.']] },
       { id: '0c', title: 'Motion and forces at contest level', min: 60, steps: [
         [25, 'Do the checks in {m1} and {m2}, then read only the parts you needed.'],
