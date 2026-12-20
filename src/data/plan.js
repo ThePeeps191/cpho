@@ -19,12 +19,12 @@ module.exports = [
         [5, 'Don\'t look anything up yet. Circle the ones you guessed.']] },
       { id: '0b', title: 'Mark it and sort the misses', min: 60, steps: [
         [20, 'First rework the questions you guessed, without a clock. Then press "I\'m finished" on {paper:cap2019:mc}, and it marks itself.'],
-        [25, 'For each miss, read its note under Review, then close it and write out your own solution. Log the reason in {page:mistakes}.'],
+        [25, 'For each miss, read its note under Review, then close it and write out your own solution. In {page:mistakes}, blanks are already labelled; pick a reason for each wrong answer.'],
         [15, 'Read {s3} so you know how the exam is scored, and try {s3-1}.']] },
       { id: '0c', title: 'Motion and forces at contest level', min: 60, steps: [
         [25, 'Do the checks in {m1} and {m2}, then read only the parts you needed.'],
         [30, 'Problems {m1-8}, {m2-6} and {m2-7}.'], LOG] }],
-    extra: '{m1-7} and the {real:m2}.' },
+    extra: '{m1-7}, the {real:m2}, and a long-answer baseline: one problem from {paper:cap2019:long}, untimed. Long answers are 60% of the score. Mark it when UBC sends the password, or photograph it and ask Claude to mark it.' },
 
   { id: 'w1', start: '2026-12-21', title: 'Rotation', goal: 'Torque, moments of inertia, rolling and angular momentum. A small share of the multiple choice, a bigger one of the long problems.',
     sessions: [
