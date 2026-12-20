@@ -14,7 +14,7 @@ module.exports = [
     sessions: [
       { id: '0a', title: 'Register, then sit the 2019 multiple choice', min: 90, steps: [
         [5, 'Ask your physics teacher to register you. The steps are in {page:guide}.'],
-        [5, 'Add the answer key file under Answer keys in {page:guide}. Then email capexam@physics.ubc.ca with "password" in the subject line: official solutions to papers before 2024 are locked, and you\'ll want them for long problems.'],
+        [5, 'Email capexam@physics.ubc.ca with "password" in the subject line: official solutions to papers before 2024 are locked, and you\'ll want them for long problems.'],
         [75, 'Take {paper:cap2019:mc}. 25 questions, 75 minutes, no notes. Answer every one.'],
         [5, 'Don\'t look anything up yet. Circle the ones you guessed.']] },
       { id: '0b', title: 'Mark it and sort the misses', min: 60, steps: [

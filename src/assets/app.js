@@ -61,16 +61,16 @@ function record(id, ok) {
 }
 /* ---------- answer keys ----------
    F=ma keys are AAPT's official ones and ship with the site, lightly scrambled so the source doesn't spoil them.
-   CAP keys are unofficial and come from a file the person adds on the Guide page (S.keys), so they never go on the public site. */
+   CAP keys are unofficial (solved by AI and checked), with a short note on each question: src/data/cpho-cap-keys.json. */
 const LET = 'ABCDEF';
+const CK = SITE.ck || {};
 function keyOf(id) {
   const f = SITE.fk && SITE.fk[id];
   if (f) return { k: [...f.k].map((c, i) => ((c.charCodeAt(0) - 65 - 7 * i - 3) % 26 + 52) % 26), o: Array(f.k.length).fill(5), why: [], unsure: f.u || [], alt: f.alt || {}, official: true };
-  const c = S.keys && S.keys[id];
+  const c = CK[id];
   if (!c || !c.k) return null;
   return { k: [...c.k].map(x => LET.indexOf(x)), o: [...(c.o || '')].map(Number), why: c.w || [], unsure: c.u || [], alt: c.alt || {}, official: false };
 }
-const keyable = p => (SITE.capKeyed || []).includes(p.id);
 const accepts = (K, i, a) => a != null && (K.k[i] === a || (K.alt[i + 1] || '').includes(LET[a]));
 const dueNow = () => S.m.filter(m => !m.gone && m.due <= today());
 function status(l) {
@@ -308,7 +308,7 @@ P.paper = () => {
     <p>${part ? `${rows.length} questions in ${time} minutes, mixed topics.` : mode === 'mc' ? `25 questions in 75 minutes.${cap ? ' Ignore Section B for now.' : ' Calculators are fine. Mechanics only.'}` : mode === 'long' ? 'Choose two of the three long problems, 33 minutes each. Write them out as if they were being marked.' : 'Three hours for everything. About 65 minutes on the multiple choice, 33 on each long problem, and the rest to check.'}</p>
     <div class="row"><a class="btn main" href="${p.exam || SITE_INDEX}" target="_blank" rel="noopener">${p.exam ? 'Open the paper' : "Find the paper on UBC's page"}</a><button class="btn" data-clock>Start ${mins(time)} timer</button>${cap ? `<span class="muted">Show: ${['mc', 'long', 'full'].filter(m => m !== mode).map(m => `<a href="paper.html?id=${p.id}&amp;mode=${m}">${{ mc: 'multiple choice only', long: 'long problems only', full: 'full paper' }[m]}</a>`).join(', ')}</span>` : ''}</div>
     ${strict ? '' : '<div class="note"><p>Papers this old don\'t all have 25 questions. Leave the extra rows blank.</p></div>'}${p.id === 'cap2026' ? '<div class="note"><p>The 2026 paper is on UBC\'s page, in one file with its solutions. Stop scrolling before the solutions start.</p></div>' : ''}
-    <div class="stack" style="margin-top:1.5rem">${showMC ? `<section class="sheet"><div class="bar"><h2>${marking ? 'Marking' : 'Answer sheet'}</h2><span class="muted">${marking ? `${rows.filter(i => r.key[i] != null).length} of ${rows.length} marked` : `${rows.filter(i => r.ans[i] != null).length} of ${rows.length} answered`}</span></div><p class="muted">${marking ? (K ? (K.official ? 'Marked with the official key. Your own answer has a thick ring.' : 'Marked with the unofficial key. Your own answer has a thick ring. If an official solution disagrees, tap its letter to change the key for this paper.') : 'Choose the <b>official</b> answer for each question. Your own answer has a thick ring.') : `Wrong answers cost nothing, so fill in every row. Use the ? for guesses.${K ? ' It marks itself when you finish.' : cap && keyable(p) ? ' <a href="guide.html#keys">Add the answer key file</a> and it will mark itself.' : ''}`}</p>
+    <div class="stack" style="margin-top:1.5rem">${showMC ? `<section class="sheet"><div class="bar"><h2>${marking ? 'Marking' : 'Answer sheet'}</h2><span class="muted">${marking ? `${rows.filter(i => r.key[i] != null).length} of ${rows.length} marked` : `${rows.filter(i => r.ans[i] != null).length} of ${rows.length} answered`}</span></div><p class="muted">${marking ? (K ? (K.official ? 'Marked with the official key. Your own answer has a thick ring.' : 'Marked with the unofficial key. Your own answer has a thick ring. If an official solution disagrees, tap its letter to change the key for this paper.') : 'Choose the <b>official</b> answer for each question. Your own answer has a thick ring.') : `Wrong answers cost nothing, so fill in every row. Use the ? for guesses.${K ? ' It marks itself when you finish.' : ''}`}</p>
       <div class="sheetgrid">${rows.map(i => [r.ans[i], i]).map(([a, i]) => `<div class="q"><b>${i + 1}</b><div class="ls">${Array.from({ length: nopt(i) }, (_, j) => j).map(j => { const k = r.key[i]; let c = ''; if (marking) { if (a === j) c += ' mine'; if (k === j) c += k === a ? ' right' : ' sel'; else if (k != null && a === j) c += ' wrong'; } else if (a === j) c = ' sel'; return `<button class="ltr${c}" data-q="${i}" data-j="${j}" aria-pressed="${marking ? k === j : a === j}" aria-label="Question ${i + 1}, ${LET[j]}">${LET[j]}</button>`; }).join('')}<button class="ltr flag${r.flag.includes(i) ? ' sel' : ''}" data-flag="${i}" aria-label="Question ${i + 1} was a guess" aria-pressed="${r.flag.includes(i)}">?</button></div></div>`).join('')}</div>
       <div class="row">${marking ? `<button class="btn" data-mark="0">Back to my answers</button>${solText}` : '<button class="btn main" data-mark="1">I\'m finished, mark it</button>'}</div></section>` : ''}
     ${mode !== 'mc' ? `<section class="sheet"><h2>Long problems</h2><p class="muted">Give yourself a mark out of 20 for each, after reading the official solution. Leave a problem blank if you didn't try it.</p><div class="row">${r.long.map((v, i) => `<label class="f">Problem ${i + 1}<input type="number" min="0" max="20" data-long="${i}" value="${v == null ? '' : v}" style="width:6rem"></label>`).join('')}${showMC ? '' : solText}</div></section>` : ''}
@@ -321,6 +321,11 @@ P.paper = () => {
     const list = rows.filter(i => r.key[i] != null && (r.key[i] !== r.ans[i] || K.unsure.includes(i + 1)));
     if (!list.length) return '';
     return `<h3 style="margin-top:1.4rem">Review</h3><p class="muted">${K.official ? `Full solutions are in <a href="${p.sol}" target="_blank" rel="noopener">the official solutions</a>.` : 'These explanations come with the unofficial key. They are short on purpose: work each miss out yourself first.'}</p><div class="review">${list.map(i => { const ok = r.key[i] === r.ans[i], u = K.unsure.includes(i + 1), changed = r.key[i] !== K.k[i]; return `<details${ok ? '' : ' class="missed"'}><summary><b>${i + 1}</b> ${ok ? 'Right' : `You put ${r.ans[i] == null ? 'nothing' : LET[r.ans[i]]}, the key says ${LET[r.key[i]]}`}${u ? ' <span class="tag">key unsure</span>' : ''}</summary>${changed ? '<p class="muted">You changed the key for this question, so the note below may not match.</p>' : ''}${K.why[i] ? `<p>${esc(K.why[i])}</p>` : ''}${u ? '<p class="muted">The solvers didn\'t all agree on this one. Check it against the official solution before you count it.</p>' : ''}</details>`; }).join('')}</div>`;
+  }
+  function autoMark() {
+    if (!K) return;
+    rows.forEach(i => { if (r.key[i] == null && K.k[i] != null && K.k[i] >= 0) r.key[i] = accepts(K, i, r.ans[i]) ? r.ans[i] : K.k[i]; });
+    if (rows.every(i => r.key[i] != null)) saveResult();
   }
   function saveResult() {
     if (r.key.some(x => x != null)) {
@@ -341,7 +346,7 @@ P.paper = () => {
     const b = e.target.closest('button'); if (!b) return; const y = scrollY;
     if (b.dataset.q) { const i = +b.dataset.q, j = +b.dataset.j, a = marking ? r.key : r.ans; a[i] = a[i] === j ? null : j; save(); draw(); const f = $(`[data-q="${i}"][data-j="${j}"]`); if (f) f.focus({ preventScroll: true }); scrollTo(0, y); }
     if (b.dataset.flag) { const i = +b.dataset.flag; r.flag = r.flag.includes(i) ? r.flag.filter(x => x !== i) : [...r.flag, i]; save(); draw(); scrollTo(0, y); }
-    if (b.dataset.mark) { marking = b.dataset.mark === '1'; if (marking) { const k = rows.filter(i => r.ans[i] == null).length; if (k && strict && !confirm(`${k} blank. Blanks always score zero, so guess first. Mark it anyway?`)) { marking = false; return; } if (S.timer && S.timer.label === p.name) S.timer = null; if (K) { rows.forEach(i => { if (r.key[i] == null && K.k[i] != null && K.k[i] >= 0) r.key[i] = accepts(K, i, r.ans[i]) ? r.ans[i] : K.k[i]; }); if (rows.every(i => r.key[i] != null)) saveResult(); } save(); tick(); } draw(); scrollTo(0, 0); }
+    if (b.dataset.mark) { marking = b.dataset.mark === '1'; if (marking) { const k = rows.filter(i => r.ans[i] == null).length; if (k && strict && !confirm(`${k} blank. Blanks always score zero, so guess first. Mark it anyway?`)) { marking = false; return; } if (S.timer && S.timer.label === p.name) S.timer = null; autoMark(); save(); tick(); } draw(); scrollTo(0, 0); }
     if (b.dataset.clock != null) startClock(time, p.name);
     if (b.dataset.save != null) { saveResult(); draw(); scrollTo(0, y); }
   };
@@ -378,16 +383,10 @@ P.mistakes = () => {
 };
 
 P.guide = () => {
-  const kb = $('#keybox');
-  const keyDraw = () => { if (!kb) return; const ids = Object.keys(S.keys || {}).sort(); kb.innerHTML = `<p>${ids.length ? `<span class="tag ok">Added</span> CAP keys for ${ids.length} papers: ${ids.map(x => x.slice(3)).join(', ')}.` : 'No CAP keys in this browser yet.'}</p><p class="row"><label class="btn ${ids.length ? '' : 'main'}">${ids.length ? 'Replace the key file' : 'Add the key file'}<input type="file" id="keyfile" accept="application/json,.json" class="sr"></label>${ids.length ? '<button class="btn small no" id="keydrop">Remove the keys</button>' : ''}</p>`;
-    $('#keyfile', kb).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || x.kind !== 'cpho-keys' || !x.papers) throw 0; S.keys = x.papers; save(); keyDraw(); } catch (err) { alert('That isn\'t the CPhO answer key file.'); } };
-    const d = $('#keydrop', kb); if (d) d.onclick = () => { if (confirm('Remove the CAP answer keys from this browser? Your marks stay.')) { S.keys = {}; save(); keyDraw(); } };
-  };
-  keyDraw();
   const d = $('#examdate'); d.value = exam();
   d.onchange = () => { if (!d.value) return; S.set.exam = d.value; save(); const n = Math.round(gap(EXAM0, d.value) / 7); $('#examsay').textContent = `Saved. ${n > 0 ? `The plan now has ${n} spare ${n === 1 ? 'week' : 'weeks'} in February.` : n < 0 ? `The plan is ${-n} ${n === -1 ? 'week' : 'weeks'} shorter, with the least important weeks removed.` : 'The plan fits this date as it is.'}`; };
   $('#export').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `cpho-progress-${today()}.json`; a.click(); };
-  $('#import').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || !x.sess || !x.p) throw 0; if (!x.keys && S.keys) x.keys = S.keys; if (!confirm('Replace the progress in this browser with the file?')) return; S = Object.assign(fresh(), x); save(); alert('Progress loaded.'); location.reload(); } catch (err) { alert('That file isn\'t a progress file from this site.'); } };
+  $('#import').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const x = JSON.parse(await f.text()); if (!x || !x.sess || !x.p) throw 0; if (!confirm('Replace the progress in this browser with the file?')) return; S = Object.assign(fresh(), x); save(); alert('Progress loaded.'); location.reload(); } catch (err) { alert('That file isn\'t a progress file from this site.'); } };
   $('#reset').onclick = () => { if (confirm(localStorage.getItem('cpho.sync') ? 'Delete all progress on every synced computer? To clear only this one, use "Disconnect and erase this computer" instead.' : 'Delete all progress in this browser? Export it first if you might want it back.')) { S = fresh(); save(); location.reload(); } };
 };
 

@@ -61,13 +61,10 @@ Solutions before 2024 need a password from UBC. If you haven't heard back in a w
 The answer sheet on each paper marks itself when the paper has a key, logs your misses and shows which lessons they came from.
 
 - **F=ma:** all 24 papers use AAPT's official keys, which are built into the site.
-- **CAP 2012 to 2019 and 2022 to 2025:** unofficial keys, in a file you add below. Each paper was solved separately two or three times by AI, and every question where the answers differed was checked again against the paper. Where a question has two defensible answers, or none, the key accepts each of them and says why. A wrong letter is still possible: if an official solution disagrees, tap its letter on the marking screen to fix it for that paper.
+- **CAP 2012 to 2019 and 2022 to 2025:** unofficial keys, also built in. Each paper was solved separately two or three times by AI, and every question where the answers differed was checked again against the paper. Where a question has two defensible answers, or none, the key accepts each of them and says why. A wrong letter is still possible: if an official solution disagrees, tap its letter on the marking screen to fix it for that paper.
 - **CAP 2026 and papers before 2012** have no key. Mark them by hand from the official solutions.
 - **Long problems** can't be marked automatically, because the marks depend on your working. Mark them yourself with the official scheme. For a second opinion, photograph your work and ask Claude to mark it against the scheme.
 
-The CAP keys stay out of this public site, because CAP keeps its older solutions behind a password. Add the file once on each computer, or once in total if sync is on.
-
-<div id="keybox" class="sheet ui"></div>
 
 ## If you fall behind
 
