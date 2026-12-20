@@ -7,7 +7,8 @@ A study site for the Canadian Association of Physicists (CAP) High School Prize 
 - **Lessons:** 28 lessons with diagrams and worked examples
 - **Problems:** 253 original problems with solutions, plus 12 long problems with marking schemes
 - **Real CAP questions by topic** at the end of each lesson, from the 2012 to 2016 papers
-- **Past papers:** links to 21 CAP papers, 24 F=ma papers and 11 USAPhO papers, with an answer sheet that times you, marks you and sorts your misses by lesson
+- **Past papers:** links to 21 CAP papers, 24 F=ma papers and 11 USAPhO papers, with an answer sheet that times you, marks itself and sorts your misses by lesson
+- **Answer keys:** AAPT's official F=ma keys, CAP's official answers for 2024 to 2026, and unofficial AI-solved CAP keys for 2004 to 2023, each with a short note per question (`src/data/cpho-cap-keys.json`)
 - **Mistakes:** every miss comes back after 7 days, then 21
 
 ## Put it online
